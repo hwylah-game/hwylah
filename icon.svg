@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="96" fill="#e4c48d"/>
+<rect x="42" y="112" width="428" height="288" rx="72" fill="#96652d"/>
+<g fill="#e9cf9f">
+<ellipse cx="150" cy="205" rx="42" ry="34"/><ellipse cx="256" cy="205" rx="42" ry="34"/><ellipse cx="362" cy="205" rx="42" ry="34"/>
+<ellipse cx="150" cy="312" rx="42" ry="34"/><ellipse cx="256" cy="312" rx="42" ry="34"/><ellipse cx="362" cy="312" rx="42" ry="34"/></g>
+<g fill="#5b3d18"><circle cx="132" cy="198" r="13"/><circle cx="164" cy="214" r="13"/><circle cx="240" cy="198" r="13"/><circle cx="272" cy="214" r="13"/><circle cx="346" cy="198" r="13"/><circle cx="378" cy="214" r="13"/><circle cx="132" cy="305" r="13"/><circle cx="164" cy="321" r="13"/><circle cx="240" cy="305" r="13"/><circle cx="272" cy="321" r="13"/><circle cx="346" cy="305" r="13"/><circle cx="378" cy="321" r="13"/></g>
+<path d="M42 448 Q170 392 290 438 T512 420 V512 H0 V462 Q20 456 42 448Z" fill="#c99a55"/>
+</svg>
