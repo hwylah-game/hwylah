@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الحويلة</title>
+<meta name="description" content="لعبة الحويلة: ضد الكمبيوتر أو لاعبين أو بكود بين جهازين">
+<meta name="theme-color" content="#c99a55">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="الحويلة">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;background:radial-gradient(circle at 20% 10%,#f7e7c3,transparent 35%),linear-gradient(160deg,#f3dfb8,#e4c48d 55%,#d3a968);color:#4a3319;min-height:100vh;padding:18px}
+.wrap{max-width:980px;margin:auto}header{text-align:center}h1{margin:4px 0;font-size:clamp(2.2rem,7vw,4rem);letter-spacing:0}.sub{margin:0 0 16px;color:#74552c;font-weight:600}
+.card{background:rgba(255,248,232,.88);border:1px solid #cfa96d;border-radius:22px;padding:16px;box-shadow:0 14px 35px rgba(91,58,20,.18);margin:14px 0}
+.modes,.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+button{font:inherit;font-weight:800;border:0;border-radius:999px;padding:11px 18px;background:#fff3d9;color:#5b3d18;cursor:pointer;box-shadow:inset 0 0 0 1px #c99a55;transition:.15s}
+button:hover{transform:translateY(-1px)}button.active{background:#8a5a24;color:#fff}button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+input{font:inherit;font-weight:800;text-align:center;letter-spacing:3px;text-transform:uppercase;border:1px solid #c99a55;border-radius:999px;padding:11px 14px;width:170px;background:#fffdf7;color:#4a3319}
+#status{text-align:center;font-size:1.15rem;font-weight:900;min-height:1.6em;margin:8px}
+.score{display:flex;justify-content:space-between;gap:10px;font-weight:900}.score div{background:#fff3d9;border-radius:14px;padding:9px 14px;flex:1;text-align:center}
+.board{direction:ltr;display:grid;grid-template-columns:.85fr repeat(6,1fr) .85fr;grid-template-rows:1fr 1fr;gap:10px;background:linear-gradient(145deg,#b98243,#96652d);padding:14px;border-radius:28px;box-shadow:inset 0 3px 12px rgba(255,255,255,.35),inset 0 -8px 18px rgba(0,0,0,.25),0 16px 30px rgba(91,58,20,.25)}
+.pit,.store{position:relative;border:0;min-height:112px;border-radius:50%/42%;background:radial-gradient(ellipse at 50% 35%,#e9cf9f,#c79f5f 70%,#a97c3d);box-shadow:inset 0 10px 18px rgba(74,45,12,.45),inset 0 -4px 8px rgba(255,255,255,.35);color:#4a3319;padding:18px 6px 24px}
+.store{grid-row:1/3;border-radius:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}.store b{font-size:1rem}.store .num{font-size:2rem}
+.pit.playable{outline:4px solid #fff3b0;cursor:pointer}.pit.playable:hover{filter:brightness(1.07)}
+.stones{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-content:center;min-height:52px}.stone{width:17px;height:17px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#b7a88f 45%,#6f6250);box-shadow:0 2px 3px rgba(0,0,0,.35)}
+.pit:nth-child(odd) .stone{background:radial-gradient(circle at 35% 30%,#fff0d6,#c98d4b 48%,#7c4d1e)}
+.num{position:absolute;bottom:7px;inset-inline:0;text-align:center;font-weight:900;font-size:1.05rem}
+.rules{line-height:1.9}.rules h2{margin-top:0}.hint{text-align:center;color:#74552c;font-weight:700;line-height:1.8}
+#install{background:#5f7d3a;color:#fff;box-shadow:none}
+@media(max-width:640px){body{padding:10px}.board{gap:6px;padding:9px;border-radius:20px}.pit,.store{min-height:86px;padding-top:12px}.stone{width:12px;height:12px}.stones{min-height:42px;gap:3px}.score{font-size:.9rem}}
+</style>
+</head>
+<body><main class="wrap">
+<header><h1>🏜️ الحويلة</h1><p class="sub">لعبة الحفر والحجارة على رمل مرتب</p></header>
+<section class="card">
+<div class="modes" role="group" aria-label="وضع اللعب">
+<button data-mode="ai" class="active">ضد الكمبيوتر</button>
+<button data-mode="local">لاعبان على نفس الجهاز</button>
+<button data-mode="online">العب بكود</button>
+<button id="install">تثبيت اللعبة</button>
+</div>
+<div id="online" hidden>
+<p class="hint">أنشئ كودًا وشاركه، أو أدخل كود صديقك. صاحب الكود هو اللاعب الأول، وتتزامن الحركات مباشرة بين الجهازين.</p>
+<div class="row"><button id="create">إنشاء كود</button><input id="code" maxlength="6" placeholder="الكود" aria-label="كود اللعب"><button id="join">انضمام بالكود</button></div>
+<p class="hint" id="net">غير متصل</p></div>
+<div id="status" aria-live="polite"></div>
+<div class="score"><div id="s0"></div><div id="s1"></div></div>
+</section>
+<section class="board" id="board" aria-label="لوحة الحويلة"></section>
+<section class="card"><div class="row"><button id="restart">لعبة جديدة</button></div></section>
+<section class="card rules"><h2>القوانين</h2><ul>
+<li>لكل لاعب ست حفر، في كل حفرة أربع حجارة، وله مخزن في طرفه.</li>
+<li>اختر حفرة من جهتك، وتُوزع حجارتها واحدة تلو الأخرى عكس اتجاه عقارب الساعة، مرورًا بمخزنك دون مخزن الخصم.</li>
+<li>إذا وقعت آخر حجرة في مخزنك فالعب دورًا إضافيًا.</li>
+<li>إذا وقعت آخر حجرة في حفرة فارغة من جهتك وكانت الحفرة المقابلة ممتلئة، فخذ الحجرتين وحجارة المقابلة إلى مخزنك.</li>
+<li>تنتهي اللعبة إذا فرغت حفر أحد اللاعبين؛ وتذهب الحجارة الباقية لصاحب جهتها، والفائز صاحب الحجارة الأكثر في المخزن.</li></ul>
+<p class="hint">للتثبيت من خارج المتجر اضغط «تثبيت اللعبة». في آيفون: زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».</p></section>
+</main>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+'use strict';
+let board,turn,over,mode='ai',peer=null,conn=null,mySide=null,host=false,msg='';
+const $=id=>document.getElementById(id),names=()=>mode==='ai'?['أنت','الكمبيوتر']:mode==='online'?['اللاعب الأول','اللاعب الثاني']:['اللاعب الأول','اللاعب الثاني'];
+function fresh(){board=[4,4,4,4,4,4,0,4,4,4,4,4,4,0];turn=0;over=false;msg='دور '+names()[0];render()}
+function pits(p){return p===0?[0,1,2,3,4,5]:[7,8,9,10,11,12]}
+function legal(b,p){return pits(p).filter(i=>b[i]>0)}
+function applyMove(b,p,i){
+ if(!pits(p).includes(i)||b[i]===0)return null;b=b.slice();let n=b[i];b[i]=0;let x=i;
+ while(n>0){x=(x+1)%14;if((p===0&&x===13)||(p===1&&x===6))continue;b[x]++;n--}
+ let again=(p===0&&x===6)||(p===1&&x===13),opp=12-x;
+ if(!again&&pits(p).includes(x)&&b[x]===1&&b[opp]>0){b[p===0?6:13]+=b[x]+b[opp];b[x]=0;b[opp]=0}
+ let end0=pits(0).every(j=>b[j]===0),end1=pits(1).every(j=>b[j]===0),done=end0||end1;
+ if(done){pits(0).forEach(j=>{b[6]+=b[j];b[j]=0});pits(1).forEach(j=>{b[13]+=b[j];b[j]=0})}
+ return{board:b,next:again?p:1-p,again,done};
+}
+function score(b){return (b[6]-b[13])*10+pits(0).reduce((a,i)=>a+b[i],0)-pits(1).reduce((a,i)=>a+b[i],0)}
+function minimax(b,p,d,a,be){
+ if(d===0||legal(b,p).length===0)return score(b);
+ if(p===0){let v=-1e9;for(const i of legal(b,p)){const r=applyMove(b,p,i);v=Math.max(v,minimax(r.board,r.next,d-1,a,be));a=Math.max(a,v);if(be<=a)break}return v}
+ let v=1e9;for(const i of legal(b,p)){const r=applyMove(b,p,i);v=Math.min(v,minimax(r.board,r.next,d-1,a,be));be=Math.min(be,v);if(be<=a)break}return v;
+}
+function canPlay(i){
+ if(over||board[i]===0)return false;
+ if(mode==='ai')return turn===0&&i<6;
+ if(mode==='local')return pits(turn).includes(i);
+ return conn&&conn.open&&mySide===turn&&pits(turn).includes(i);
+}
+function stones(n){let s='';for(let k=0;k<Math.min(n,14);k++)s+='<span class="stone"></span>';return '<span class="stones">'+s+'</span>'}
+function render(){
+ const b=$('board');b.innerHTML='';
+ const mkStore=(idx,label)=>{const d=document.createElement('div');d.className='store';d.innerHTML='<b>'+label+'</b>'+stones(board[idx])+'<span class="num">'+board[idx]+'</span>';return d};
+ b.appendChild(mkStore(13,'مخزن الثاني'));
+ [12,11,10,9,8,7].forEach(i=>b.appendChild(mkPit(i)));
+ const spacer=document.createElement('div');spacer.style.display='none';
+ [0,1,2,3,4,5].forEach(i=>b.appendChild(mkPit(i)));
+ b.appendChild(mkStore(6,'مخزن الأول'));
+ $('s0').textContent=names()[0]+': '+board[6];$('s1').textContent=names()[1]+': '+board[13];
+ $('status').textContent=over?msg:msg+(mode==='online'&&mySide!==null?' — أنت '+(mySide===0?'اللاعب الأول':'اللاعب الثاني'):'');
+}
+function mkPit(i){const btn=document.createElement('button');btn.className='pit'+(canPlay(i)?' playable':'');btn.disabled=!canPlay(i);btn.setAttribute('aria-label','حفرة فيها '+board[i]+' حجارة');btn.innerHTML=stones(board[i])+'<span class="num">'+board[i]+'</span>';btn.onclick=()=>play(i);return btn}
+function finishText(){return board[6]===board[13]?'انتهت اللعبة بالتعادل '+board[6]+'–'+board[13]:'فاز '+names()[board[6]>board[13]?0:1]+' بنتيجة '+Math.max(board[6],board[13])+'–'+Math.min(board[6],board[13])}
+function doMove(i){
+ const r=applyMove(board,turn,i);if(!r)return false;board=r.board;over=r.done;turn=r.next;
+ msg=over?finishText():(r.again?'آخر حجرة في المخزن: دور إضافي لـ'+names()[turn]:'دور '+names()[turn]);render();return true;
+}
+function play(i){
+ if(!canPlay(i))return;
+ if(mode==='online'&&!host){conn.send({type:'move',i});return}
+ if(doMove(i)){sync();maybeAI()}
+}
+function maybeAI(){
+ if(mode!=='ai'||over||turn!==1)return;msg='الكمبيوتر يفكر…';render();
+ setTimeout(()=>{let best=null,bv=1e9;for(const i of legal(board,1)){const r=applyMove(board,1,i),v=minimax(r.board,r.next,6,-1e9,1e9);if(v<bv){bv=v;best=i}}
+ if(best!==null&&doMove(best))maybeAI();},550);
+}
+function sync(){if(mode==='online'&&host&&conn&&conn.open)conn.send({type:'state',board,turn,over,msg})}
+function setMode(m){mode=m;document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('active',x.dataset.mode===m));$('online').hidden=m!=='online';fresh()}
+document.querySelectorAll('[data-mode]').forEach(x=>x.onclick=()=>setMode(x.dataset.mode));
+$('restart').onclick=()=>{if(mode==='online'&&!host){if(conn&&conn.open)conn.send({type:'restart'});return}fresh();sync()};
+function makeCode(){const c='ABCDEFGHJKMNPQRSTUVWXYZ23456789';return Array.from({length:6},()=>c[Math.floor(Math.random()*c.length)]).join('')}
+function wire(c){
+ conn=c;conn.on('open',()=>{$('net').textContent='متصل — بدأت المزامنة بين الجهازين';if(host){fresh();sync()}else conn.send({type:'hello'});render()});
+ conn.on('data',d=>{
+  if(host&&d.type==='move'&&turn===1&&pits(1).includes(d.i)){if(doMove(d.i))sync()}
+  else if(host&&(d.type==='hello'))sync();
+  else if(host&&d.type==='restart'){fresh();sync()}
+  else if(!host&&d.type==='state'){board=d.board;turn=d.turn;over=d.over;msg=d.msg;render()}
+ });
+ conn.on('close',()=>{$('net').textContent='انقطع الاتصال بالجهاز الآخر';render()});
+ conn.on('error',()=>{$('net').textContent='تعذر الاتصال، تحقق من الكود وحاول مجددًا'});
+}
+$('create').onclick=()=>{
+ if(typeof Peer==='undefined'){$('net').textContent='تعذر تحميل خدمة الاتصال، تحقق من الإنترنت';return}
+ const code=makeCode();$('code').value=code;host=true;mySide=0;$('net').textContent='كودك: '+code+' — بانتظار انضمام اللاعب الثاني…';
+ if(peer)peer.destroy();peer=new Peer('hwylah-'+code.toLowerCase());
+ peer.on('connection',wire);peer.on('error',e=>{$('net').textContent='حدث خطأ في إنشاء الكود ('+e.type+')، حاول مجددًا'});render();
+};
+$('join').onclick=()=>{
+ const code=$('code').value.trim().toUpperCase();if(code.length!==6){$('net').textContent='أدخل كودًا من 6 رموز';return}
+ if(typeof Peer==='undefined'){$('net').textContent='تعذر تحميل خدمة الاتصال، تحقق من الإنترنت';return}
+ host=false;mySide=1;$('net').textContent='جارٍ الاتصال بالكود '+code+'…';
+ if(peer)peer.destroy();peer=new Peer();peer.on('open',()=>wire(peer.connect('hwylah-'+code.toLowerCase(),{reliable:true})));
+ peer.on('error',e=>{$('net').textContent='تعذر الاتصال ('+e.type+')، تحقق من الكود'});render();
+};
+let installPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('install').textContent='تثبيت اللعبة الآن'});
+$('install').onclick=async()=>{
+ if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('install').textContent='تثبيت اللعبة'}
+ else alert('للتثبيت: افتح قائمة المتصفح واختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». في آيفون استخدم زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».');
+};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+fresh();
+</script>
+</body></html>
