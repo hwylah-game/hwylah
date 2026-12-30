@@ -1,9 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<rect width="512" height="512" rx="96" fill="#e4c48d"/>
-<rect x="42" y="112" width="428" height="288" rx="72" fill="#96652d"/>
-<g fill="#e9cf9f">
-<ellipse cx="150" cy="205" rx="42" ry="34"/><ellipse cx="256" cy="205" rx="42" ry="34"/><ellipse cx="362" cy="205" rx="42" ry="34"/>
-<ellipse cx="150" cy="312" rx="42" ry="34"/><ellipse cx="256" cy="312" rx="42" ry="34"/><ellipse cx="362" cy="312" rx="42" ry="34"/></g>
-<g fill="#5b3d18"><circle cx="132" cy="198" r="13"/><circle cx="164" cy="214" r="13"/><circle cx="240" cy="198" r="13"/><circle cx="272" cy="214" r="13"/><circle cx="346" cy="198" r="13"/><circle cx="378" cy="214" r="13"/><circle cx="132" cy="305" r="13"/><circle cx="164" cy="321" r="13"/><circle cx="240" cy="305" r="13"/><circle cx="272" cy="321" r="13"/><circle cx="346" cy="305" r="13"/><circle cx="378" cy="321" r="13"/></g>
-<path d="M42 448 Q170 392 290 438 T512 420 V512 H0 V462 Q20 456 42 448Z" fill="#c99a55"/>
+<rect width="512" height="512" rx="96" fill="#a67f47"/>
+<g stroke="#5d421e" stroke-width="7" opacity=".65"><path d="M110 110H402M110 256H402M110 402H402M110 110V402M256 110V402M402 110V402M110 110L402 402M402 110L110 402"/></g>
+<g fill="#26262e"><circle cx="110" cy="110" r="52"/><circle cx="256" cy="110" r="52"/><circle cx="402" cy="110" r="52"/></g>
+<g fill="#f2e7cf"><circle cx="110" cy="402" r="52"/><circle cx="256" cy="402" r="52"/><circle cx="402" cy="402" r="52"/></g>
+<g fill="#ffffff" opacity=".55"><circle cx="92" cy="90" r="14"/><circle cx="238" cy="90" r="14"/><circle cx="384" cy="90" r="14"/><circle cx="92" cy="382" r="14"/><circle cx="238" cy="382" r="14"/><circle cx="384" cy="382" r="14"/></g>
 </svg>
