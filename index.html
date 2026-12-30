@@ -183,3 +183,35 @@ $('install').onclick=async()=>{if(installPrompt){installPrompt.prompt();await in
  else alert('من قائمة المتصفح: «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»')};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script></body></html>
+
+<style>.hole{touch-action:none}.stone{transition:transform .18s}.hole:active .stone{transform:translateY(-6px) scale(1.04)}#confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}#confetti i{position:absolute;top:-4vh;width:10px;height:16px;border-radius:3px;animation:fall 2.6s ease-in forwards}@keyframes fall{to{transform:translateY(112vh) rotate(720deg);opacity:.15}}#shareRow{display:flex;gap:10px;margin-top:12px}#shareRow button{flex:1;padding:13px;border-radius:14px;background:rgba(255,240,214,.12);color:#fff8ea;font-weight:900;border:1px solid rgba(255,235,200,.3)}</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+let audio=null,soundOn=localStorage.hwylahSound!=='0';
+function beep(f,t,d){if(!soundOn)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(.12,audio.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+t+d);o.connect(g).connect(audio.destination);o.start(audio.currentTime+t);o.stop(audio.currentTime+t+d)}catch(e){}}
+function buzz(p){if(navigator.vibrate)navigator.vibrate(p)}
+document.addEventListener('click',e=>{if(e.target.closest('.hole')){beep(420,0,.09);buzz(12)}else if(e.target.closest('button'))beep(300,0,.06)});
+const sb=document.createElement('button');sb.textContent=soundOn?'🔊':'🔇';sb.setAttribute('aria-label','الصوت');
+sb.onclick=()=>{soundOn=!soundOn;localStorage.hwylahSound=soundOn?'1':'0';sb.textContent=soundOn?'🔊':'🔇';if(soundOn)beep(520,0,.1)};
+document.querySelector('.smallrow').appendChild(sb);
+const nameEl=document.getElementById('name');nameEl.value=localStorage.hwylahName||'';nameEl.addEventListener('input',()=>localStorage.hwylahName=nameEl.value);
+let dragFrom=null;
+const grid=document.getElementById('grid');
+grid.addEventListener('pointerdown',e=>{const h=e.target.closest('.hole');if(h&&h.querySelector('.stone')){dragFrom=h;h.click()}});
+grid.addEventListener('pointerup',e=>{if(!dragFrom)return;const el=document.elementFromPoint(e.clientX,e.clientY),h=el&&el.closest?el.closest('.hole'):null;if(h&&h!==dragFrom)h.click();dragFrom=null});
+function confetti(){const box=document.createElement('div');box.id='confetti';const colors=['#f2c14e','#12a37c','#fff3d9','#e5a92e','#2ee6a8'];
+ for(let i=0;i<70;i++){const p=document.createElement('i');p.style.left=Math.random()*100+'vw';p.style.background=colors[i%colors.length];p.style.animationDelay=(Math.random()*.7)+'s';box.appendChild(p)}
+ document.body.appendChild(box);setTimeout(()=>box.remove(),3600);[523,659,784,1046].forEach((f,i)=>beep(f,i*.13,.22));buzz([40,60,40])}
+let celebrated='';
+new MutationObserver(()=>{const s=document.getElementById('status').textContent,sc=document.querySelectorAll('.card .sc'),key=s+sc[0].textContent+'-'+sc[1].textContent;if((s.includes('فزت')||s.includes('فاز'))&&celebrated!==key){celebrated=key;confetti()}}).observe(document.getElementById('status'),{childList:true});
+const codeEl=document.getElementById('code'),row=document.createElement('div');row.id='shareRow';row.hidden=true;
+row.innerHTML='<button id="copyRoom">نسخ الرابط</button><button id="shareRoom">مشاركة</button>';
+document.getElementById('net').before(row);
+function roomLink(){return location.origin+location.pathname+'?room='+encodeURIComponent(codeEl.value.trim().toUpperCase())}
+document.getElementById('create').addEventListener('click',()=>setTimeout(()=>{if(codeEl.value)row.hidden=false},50));
+row.querySelector('#copyRoom').onclick=async e=>{try{await navigator.clipboard.writeText(roomLink());e.target.textContent='تم النسخ ✓';setTimeout(()=>e.target.textContent='نسخ الرابط',1600)}catch(err){prompt('رابط الغرفة',roomLink())}};
+row.querySelector('#shareRoom').onclick=async()=>{const data={title:'حويلة',text:'رمز الغرفة: '+codeEl.value,url:roomLink()};if(navigator.share)try{await navigator.share(data)}catch(e){}else row.querySelector('#copyRoom').click()};
+const room=new URLSearchParams(location.search).get('room');
+if(room){codeEl.value=room.toUpperCase().slice(0,6);document.getElementById('net').textContent='اضغط «ادخل»'}
+});
+</script>
