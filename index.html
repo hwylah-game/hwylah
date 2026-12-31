@@ -221,3 +221,7 @@ function winFor(b,c){for(const L of LINES)if(L.every(i=>b[i]===c))return{c,L};re
 doMove=function(c,m){if(over||turn!==c||board[m[0]]!==c||board[m[1]])return false;board=apply(board,c,m);sel=null;const w=winFor(board,c);if(w){over=true;winner=w.c;winLine=w.L;scores[w.c]++}else{turn=other(c);const k=board.map(x=>x||'.').join('')+turn;seen[k]=(seen[k]||0)+1;if(seen[k]>=3){over=true;winner=null}}render();return true};
 minimax=function(b,c,root,d,a,be,path){const w=winFor(b,other(c));if(w)return w.c===root?100+d:-100-d;if(d===0)return heur(b,root);const key=b.map(x=>x||'.').join('')+c;if(path.has(key))return 0;path.add(key);let v=c===root?-1e9:1e9;for(const m of moves(b,c)){const x=minimax(apply(b,c,m),other(c),root,d-1,a,be,path);if(c===root){v=Math.max(v,x);a=Math.max(a,v)}else{v=Math.min(v,x);be=Math.min(be,v)}if(be<=a)break}path.delete(key);return v};
 </script>
+
+<script>
+document.addEventListener('DOMContentLoaded',function(){const g=document.getElementById('grid');let sup=null;g.addEventListener('pointerdown',e=>{const h=e.target.closest('.hole');if(h&&h.querySelector('.stone'))sup=h},true);g.addEventListener('click',e=>{if(e.isTrusted&&sup&&e.target.closest('.hole')===sup){e.stopPropagation();e.preventDefault();sup=null}},true)});
+</script>
