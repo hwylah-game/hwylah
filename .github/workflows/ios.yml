@@ -23,9 +23,7 @@ jobs:
           python3 - <<'PY'
           import json, os, plistlib
           from PIL import Image
-
           src = Image.open('icon-v2-1024.png')
-          # flatten any alpha onto sand so the icon is fully opaque
           bg = Image.new('RGB', src.size, (222, 178, 105))
           if src.mode in ('RGBA', 'LA'):
               bg.paste(src, mask=src.split()[-1])
@@ -54,16 +52,12 @@ jobs:
               assert img.mode == 'RGB'
               img.save(os.path.join(out, name), optimize=True)
               images.append({'idiom': idiom, 'size': size, 'scale': scale, 'filename': name})
-          contents = {'images': images, 'info': {'author': 'xcode', 'version': 1}}
           with open(os.path.join(out, 'Contents.json'), 'w') as f:
-              json.dump(contents, f, indent=2)
-          # verify every generated icon is opaque RGB
+              json.dump({'images': images, 'info': {'author': 'xcode', 'version': 1}}, f, indent=2)
           for entry in images:
               im = Image.open(os.path.join(out, entry['filename']))
               assert im.mode == 'RGB', (entry['filename'], im.mode)
               print(entry['filename'], im.size, im.mode)
-
-          # Info.plist: declare the icon explicitly
           plist_path = 'ios/Hwylah/Info.plist'
           with open(plist_path, 'rb') as f:
               plist = plistlib.load(f)
@@ -75,7 +69,6 @@ jobs:
           print('Info.plist CFBundleIconName =', plist['CFBundleIconName'])
           PY
           ls -lh ios/Hwylah/Assets.xcassets/AppIcon.appiconset/
-          cat ios/Hwylah/Assets.xcassets/AppIcon.appiconset/Contents.json
 
       - name: Build unsigned app
         run: |
@@ -107,7 +100,7 @@ jobs:
           rm -rf verify && mkdir verify && unzip -q Hwylah.ipa -d verify
           ls -la verify/Payload/Hwylah.app/
           python3 - <<'PY'
-          import glob, os, plistlib
+          import glob, os, plistlib, subprocess, tempfile
           from PIL import Image
           app = 'verify/Payload/Hwylah.app'
           with open(os.path.join(app, 'Info.plist'), 'rb') as f:
@@ -115,19 +108,25 @@ jobs:
           print('CFBundleIconName:', plist.get('CFBundleIconName'))
           print('CFBundleIcons:', plist.get('CFBundleIcons'))
           assert plist.get('CFBundleIconName') == 'AppIcon'
-          assert os.path.getsize(os.path.join(app, 'Assets.car')) > 10000, 'Assets.car too small'
+          assert os.path.getsize(os.path.join(app, 'Assets.car')) > 10000
           print('Assets.car bytes:', os.path.getsize(os.path.join(app, 'Assets.car')))
           icons = sorted(glob.glob(os.path.join(app, 'AppIcon*.png')))
           print('loose icon files:', [os.path.basename(i) for i in icons])
           assert icons, 'no AppIcon png files inside IPA'
           for path in icons:
-              im = Image.open(path)
+              # actool writes CgBI-optimized PNGs that PIL cannot decode; convert with sips first
+              with tempfile.NamedTemporaryFile(suffix='.png', delete=False) as tmp:
+                  converted = tmp.name
+              subprocess.run(['sips', '-s', 'format', 'png', path, '--out', converted], check=True, capture_output=True)
+              im = Image.open(converted)
+              im.load()
               if im.mode in ('RGBA', 'LA'):
                   alpha = im.split()[-1].getextrema()
                   print(os.path.basename(path), im.size, im.mode, 'alpha extrema', alpha)
                   assert alpha[0] == 255, f'{path} has transparent pixels'
               else:
                   print(os.path.basename(path), im.size, im.mode, 'opaque')
+              os.unlink(converted)
           print('IPA icon verified: present and opaque')
           PY
 
