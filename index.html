@@ -225,3 +225,7 @@ minimax=function(b,c,root,d,a,be,path){const w=winFor(b,other(c));if(w)return w.
 <script>
 document.addEventListener('DOMContentLoaded',function(){const g=document.getElementById('grid');let sup=null;g.addEventListener('pointerdown',e=>{const h=e.target.closest('.hole');if(h&&h.querySelector('.stone'))sup=h},true);g.addEventListener('click',e=>{if(e.isTrusted&&sup&&e.target.closest('.hole')===sup){e.stopPropagation();e.preventDefault();sup=null}},true)});
 </script>
+
+<script>
+document.addEventListener('DOMContentLoaded',function(){const g=document.getElementById('grid');let down=-1,sup=-1,until=0;const idx=e=>{const h=e.target.closest&&e.target.closest('.hole');return h?[...g.children].indexOf(h):-1};g.addEventListener('pointerdown',e=>{down=idx(e)},true);g.addEventListener('pointerup',e=>{const i=idx(e);if(i>=0&&i===down){sup=i;until=Date.now()+400}},true);g.addEventListener('click',e=>{if(idx(e)===sup&&Date.now()<until){e.stopPropagation();e.preventDefault();sup=-1}},true)});
+</script>
