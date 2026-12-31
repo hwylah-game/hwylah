@@ -233,3 +233,37 @@ document.addEventListener('DOMContentLoaded',function(){const g=document.getElem
 <script>
 window.addEventListener('click',function(e){const h=e.target.closest&&e.target.closest('.hole');if(!h||h.querySelector('.stone'))return;if(!document.querySelector('.hole.sel'))return;const gi=[...document.getElementById('grid').children].indexOf(h);const order=myColor==='W'?[0,1,2,3,4,5,6,7,8]:[8,7,6,5,4,3,2,1,0];e.stopPropagation();e.preventDefault();tap(order[gi])},true);
 </script>
+
+<script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script>
+(function(){
+let client=null,base='',presenceTopic='',heartbeat=null,joined=false;
+const net=t=>document.getElementById('net').textContent=t;
+function connect(cb){if(typeof mqtt==='undefined'){net('تعذر الاتصال، تحقق من الإنترنت');return}if(client)client.end(true);client=mqtt.connect('wss://broker.emqx.io:8084/mqtt',{connectTimeout:8000,reconnectPeriod:2000});client.on('connect',cb);client.on('error',()=>net('تعذر الاتصال، حاول مجددًا'))}
+function fakeConn(){conn={open:true,close(){},send(d){if(client&&client.connected)client.publish(base+(host?'/host':'/guest'),JSON.stringify(d),{qos:1,retain:!!host})}}}
+function hostRoom(code,random){
+ mode=random?'random':'private';host=true;myColor='B';base='hwylah/room/'+code.toLowerCase();joined=false;
+ connect(()=>{fakeConn();client.subscribe(base+'/guest',{qos:1});names.B=myName();names.W='…';start(mode);sync();
+  if(random){presenceTopic='hwylah/lobby/'+code.toLowerCase();const pub=()=>client.publish(presenceTopic,JSON.stringify({code,ts:Date.now()}),{qos:1,retain:true});pub();heartbeat=setInterval(pub,5000);net('جارٍ البحث عن لاعب…')}
+  else net('رمزك: '+code+' — بانتظار صديقك…');
+  client.on('message',(topic,payload)=>{if(topic!==base+'/guest')return;let d;try{d=JSON.parse(payload)}catch(e){return}
+   if(d.type==='hello'){names.W=(d.name||'لاعب').slice(0,20);joined=true;if(presenceTopic){client.publish(presenceTopic,'',{retain:true});clearInterval(heartbeat);presenceTopic=''}sync();render()}
+   else if(d.type==='move'&&turn==='W'){if(doMove('W',d.m))sync()}
+   else if(d.type==='again'){newRound();sync()}
+   else if(d.type==='reset'){scores={B:0,W:0};newRound();sync()}})});}
+function guestRoom(code,random){
+ mode=random?'random':'private';host=false;myColor='W';base='hwylah/room/'+code.toLowerCase();let got=false;
+ connect(()=>{fakeConn();client.subscribe(base+'/host',{qos:1});const hello=()=>client.publish(base+'/guest',JSON.stringify({type:'hello',name:myName()}),{qos:1});hello();const iv=setInterval(()=>{if(got)clearInterval(iv);else hello()},2500);
+  setTimeout(()=>{if(!got)net('تعذر الدخول، تحقق من الرمز')},9000);
+  client.on('message',(topic,payload)=>{if(topic!==base+'/host')return;let d;try{d=JSON.parse(payload)}catch(e){return}if(d.type!=='state')return;got=true;
+   if(document.getElementById('game').hidden){document.getElementById('menu').hidden=true;document.getElementById('game').hidden=false;document.getElementById('aiOpts').hidden=true}
+   board=d.board;turn=d.turn;over=d.over;winner=d.winner;winLine=d.winLine;scores=d.scores;names=d.names;sel=null;render()})});}
+document.getElementById('create').onclick=()=>{const code=makeCode();document.getElementById('code').value=code;hostRoom(code,false)};
+document.getElementById('join').onclick=()=>{const code=document.getElementById('code').value.trim().toUpperCase();if(code.length!==6){net('أدخل رمزًا من 6 رموز');return}net('جارٍ الدخول…');guestRoom(code,false)};
+document.getElementById('mRandom').onclick=()=>{net('جارٍ البحث عن لاعب…');let found=null;
+ connect(()=>{client.subscribe('hwylah/lobby/+',{qos:1});client.on('message',(topic,payload)=>{try{const d=JSON.parse(payload);if(d.code&&Date.now()-d.ts<20000)found=d.code}catch(e){}});
+  setTimeout(()=>{if(found)guestRoom(found,true);else hostRoom(makeCode(),true)},2600)});};
+const oldExit=document.getElementById('exit').onclick;
+document.getElementById('exit').onclick=()=>{if(presenceTopic&&client)client.publish(presenceTopic,'',{retain:true});clearInterval(heartbeat);presenceTopic='';if(client)client.end(true);client=null;oldExit()};
+})();
+</script>
