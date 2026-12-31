@@ -440,3 +440,6 @@ h1{background:linear-gradient(180deg,#fffdf2 0%,#ffe9ad 30%,#d99a2b 72%,#8a5a10 
 <script>
 winFor=function(b,c){const home=c==='B'?'0,1,2':'6,7,8';const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];for(const L of lines){if(L.join(',')===home)continue;if(L.every(i=>b[i]===c))return{c,L}}return null};
 </script>
+
+<style>.credit{margin-top:26px;text-align:center;color:rgba(255,233,184,.72);font-size:.85rem;font-weight:700;letter-spacing:.02em}.credit::before{content:"";display:block;width:44px;height:2px;margin:0 auto 10px;border-radius:2px;background:linear-gradient(90deg,transparent,#f2c14e,transparent)}</style>
+<script>(function(){var menu=document.getElementById('menu');if(!menu||document.querySelector('.credit'))return;var f=document.createElement('footer');f.className='credit';f.textContent='سلطان الحربي';menu.appendChild(f);})();</script>
