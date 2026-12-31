@@ -6,6 +6,7 @@ on:
     paths:
       - 'ios/**'
       - '.github/workflows/ios.yml'
+      - 'icon-1024.png'
 
 permissions:
   contents: write
@@ -16,29 +17,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Generate app icon
+      - name: Use app icon
         run: |
-          python3 -m pip install --quiet --break-system-packages pillow || python3 -m pip install --quiet pillow
-          python3 - <<'PY'
-          from PIL import Image, ImageDraw
-          img = Image.new('RGB', (1024, 1024), (166, 127, 71))
-          d = ImageDraw.Draw(img)
-          for y in range(1024):
-              t = y / 1024
-              d.line([(0, y), (1024, y)], fill=(int(232-108*t), int(194-104*t), int(132-92*t)))
-          centers = [(256,256),(512,256),(768,256),(256,512),(512,512),(768,512),(256,768),(512,768),(768,768)]
-          for a,b in [((256,256),(768,256)),((256,512),(768,512)),((256,768),(768,768)),((256,256),(256,768)),((512,256),(512,768)),((768,256),(768,768))]:
-              d.line([a,b], fill=(84,54,16), width=18)
-          for i,(x,y) in enumerate(centers):
-              d.ellipse([x-105,y-105,x+105,y+105], fill=(84,54,16))
-              if i < 3:
-                  d.ellipse([x-88,y-88,x+88,y+88], fill=(29,34,48))
-                  d.ellipse([x-52,y-62,x-8,y-18], fill=(154,167,189))
-              elif i > 5:
-                  d.ellipse([x-88,y-88,x+88,y+88], fill=(253,246,227))
-                  d.ellipse([x-52,y-62,x-8,y-18], fill=(255,255,255))
-          img.save('ios/Hwylah/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png')
-          PY
+          mkdir -p ios/Hwylah/Assets.xcassets/AppIcon.appiconset
+          if [ -f icon-1024.png ]; then
+            cp icon-1024.png ios/Hwylah/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png
+          fi
+          ls -lh ios/Hwylah/Assets.xcassets/AppIcon.appiconset/
+          file ios/Hwylah/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png
 
       - name: Build unsigned app
         run: |
