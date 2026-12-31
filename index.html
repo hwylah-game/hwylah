@@ -327,3 +327,31 @@ new MutationObserver(function(){
 }).observe(document.getElementById('status'),{childList:true,characterData:true,subtree:true});
 });
 </script>
+
+<style>
+:root{--spring:cubic-bezier(.22,1.35,.32,1);--ease:cubic-bezier(.25,.8,.25,1)}
+button{transition:transform .18s var(--ease),filter .18s var(--ease),box-shadow .18s var(--ease)}
+button:hover{filter:brightness(1.05)}button:active{transform:scale(.965)}
+.stone{transition:transform .38s var(--spring),box-shadow .25s var(--ease);animation:settle .42s var(--spring)}
+@keyframes settle{0%{transform:translateY(-10px) scale(1.07)}55%{transform:translateY(2px) scale(.985)}100%{transform:none}}
+.hole.dest .pit{transition:box-shadow .2s var(--ease)}
+.card .sc{display:inline-block;min-width:1ch;text-align:center}
+.card .sc.roll{animation:roll .5s var(--spring)}
+@keyframes roll{0%{transform:translateY(55%);opacity:0}100%{transform:none;opacity:1}}
+#status{transition:opacity .25s var(--ease)}
+@media(prefers-reduced-motion:reduce){.stone,.card .sc.roll{animation:none}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+const prev=new Map();
+function watch(){
+ document.querySelectorAll('.card .sc').forEach(function(el,i){
+  const v=el.textContent;
+  if(prev.has(i)&&prev.get(i)!==v){el.classList.remove('roll');void el.offsetWidth;el.classList.add('roll')}
+  prev.set(i,v);
+ });
+}
+new MutationObserver(watch).observe(document.querySelector('.score'),{childList:true,characterData:true,subtree:true});
+watch();
+});
+</script>
