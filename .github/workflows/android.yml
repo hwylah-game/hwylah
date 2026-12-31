@@ -38,6 +38,13 @@ jobs:
           cp android/app/build/outputs/apk/release/app-release.apk Hwylah.apk
           ls -lh Hwylah.apk
 
+      - name: Verify APK signature and package
+        run: |
+          BUILD_TOOLS=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)
+          echo "Build tools: $BUILD_TOOLS"
+          "$BUILD_TOOLS/apksigner" verify --verbose --print-certs Hwylah.apk
+          "$BUILD_TOOLS/aapt" dump badging Hwylah.apk | head -20
+
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
