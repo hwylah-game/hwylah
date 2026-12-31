@@ -1,4 +1,4 @@
-name: Generate icons
+name: Generate icons v2
 
 on:
   workflow_dispatch:
@@ -15,72 +15,32 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Generate PNG icons and link them
+      - name: Cache-bust icons and put links first in head
         run: |
           python3 -m pip install --quiet pillow
           python3 - <<'PY'
-          import json, random, re
-          from PIL import Image, ImageDraw, ImageFilter
+          import json, re
+          from PIL import Image
 
-          S = 1024
-          img = Image.new('RGB', (S, S))
-          px = img.load()
-          for y in range(S):
-              t = y / S
-              for x in range(S):
-                  u = x / S
-                  px[x, y] = (int(238-62*t-18*u), int(201-74*t-14*u), int(138-66*t-8*u))
-          d = ImageDraw.Draw(img, 'RGBA')
-          random.seed(7)
-          for _ in range(26000):
-              x, y = random.randrange(S), random.randrange(S)
-              a = random.randrange(14, 52)
-              c = (255, 240, 205, a) if random.random() < 0.55 else (122, 82, 34, a)
-              d.point((x, y), fill=c)
-          for i in range(46):
-              y = 120 + i*19
-              d.arc([-260, y, 1280, y+520], start=8, end=172, fill=(146, 98, 40, 16), width=9)
-          d.rounded_rectangle([96, 96, 928, 928], radius=150, fill=(222, 178, 105, 255), outline=(255, 238, 196, 255), width=10)
-          d.rounded_rectangle([116, 116, 908, 908], radius=134, outline=(128, 84, 30, 120), width=5)
-          centers = [(272,272),(512,272),(752,272),(272,512),(512,512),(752,512),(272,752),(512,752),(752,752)]
-          for a, b in [((272,272),(752,272)),((272,512),(752,512)),((272,752),(752,752)),((272,272),(272,752)),((512,272),(512,752)),((752,272),(752,752)),((272,272),(752,752)),((752,272),(272,752))]:
-              d.line([a, b], fill=(116, 74, 28, 210), width=20)
-          for i, (x, y) in enumerate(centers):
-              d.ellipse([x-112, y-104, x+112, y+120], fill=(255, 226, 170, 150))
-              d.ellipse([x-112, y-112, x+112, y+112], fill=(74, 45, 16, 255))
-              d.ellipse([x-96, y-96, x+96, y+96], fill=(48, 29, 10, 255))
-              if i < 3 or i > 5:
-                  black = i < 3
-                  d.ellipse([x-92, y-78, x+96, y+104], fill=(40, 24, 8, 120))
-                  base = (30, 36, 52, 255) if black else (253, 246, 227, 255)
-                  d.ellipse([x-94, y-94, x+94, y+94], fill=base)
-                  for k in range(26, 0, -1):
-                      t = k / 26
-                      rr = 94 * t
-                      ox, oy = -26*(1-t), -30*(1-t)
-                      if black:
-                          col = (int(24+58*(1-t)), int(30+66*(1-t)), int(46+78*(1-t)), 255)
-                      else:
-                          col = (int(232+23*(1-t)), int(218+30*(1-t)), int(188+48*(1-t)), 255)
-                      d.ellipse([x+ox-rr, y+oy-rr, x+ox+rr, y+oy+rr], fill=col)
-                  d.ellipse([x-58, y-70, x-14, y-28], fill=(255, 255, 255, 205 if black else 235))
-                  d.ellipse([x-46, y-62, x-24, y-40], fill=(255, 255, 255, 255))
-          img = img.filter(ImageFilter.GaussianBlur(0.6))
-          for size, name in [(180,'icon-180.png'),(192,'icon-192.png'),(512,'icon-512.png'),(1024,'icon-1024.png')]:
-              img.resize((size, size), Image.LANCZOS).convert('RGB').save(name, optimize=True)
-          img.convert('RGB').save('ios/Hwylah/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png', optimize=True)
+          base = Image.open('icon-1024.png').convert('RGB')
+          assert base.size == (1024, 1024), base.size
+          for size, name in [(180,'icon-v2-180.png'),(192,'icon-v2-192.png'),(512,'icon-v2-512.png'),(1024,'icon-v2-1024.png'),(180,'apple-touch-icon.png'),(180,'apple-touch-icon-precomposed.png')]:
+              base.resize((size, size), Image.LANCZOS).save(name, optimize=True)
 
           with open('manifest.webmanifest', encoding='utf-8') as f:
               m = json.load(f)
           m['name'] = 'حويلة'
           m['short_name'] = 'حويلة'
+          m['start_url'] = './index.html'
+          m['scope'] = './'
+          m['display'] = 'standalone'
           m['background_color'] = '#e8c284'
           m['theme_color'] = '#c99a55'
           m['icons'] = [
-              {'src': 'icon-180.png', 'sizes': '180x180', 'type': 'image/png', 'purpose': 'any'},
-              {'src': 'icon-192.png', 'sizes': '192x192', 'type': 'image/png', 'purpose': 'any'},
-              {'src': 'icon-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'any'},
-              {'src': 'icon-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'},
+              {'src': 'icon-v2-180.png', 'sizes': '180x180', 'type': 'image/png', 'purpose': 'any'},
+              {'src': 'icon-v2-192.png', 'sizes': '192x192', 'type': 'image/png', 'purpose': 'any'},
+              {'src': 'icon-v2-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'any'},
+              {'src': 'icon-v2-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'},
           ]
           with open('manifest.webmanifest', 'w', encoding='utf-8') as f:
               json.dump(m, f, ensure_ascii=False, indent=2)
@@ -88,51 +48,48 @@ jobs:
 
           with open('index.html', encoding='utf-8') as f:
               html = f.read()
-          # diagonal wins count too; home row still excluded inside winFor
-          html = html.replace('.board svg line:nth-child(7),.board svg line:nth-child(8){display:none}', '')
-          old = 'const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8]];'
-          new = 'const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];'
-          if old in html:
-              html = html.replace(old, new)
-          assert '[0,4,8],[2,4,6]' in html, 'diagonal lines not found'
-          html = re.sub(r'<link[^>]+rel="[^"]*(?:apple-touch-icon|manifest|icon)[^"]*"[^>]*>\s*', '', html, flags=re.I)
-          html = re.sub(r"<link[^>]+rel='[^']*(?:apple-touch-icon|manifest|icon)[^']*'[^>]*>\s*", '', html, flags=re.I)
-          links = ('<link rel="manifest" href="manifest.webmanifest">\n'
-                   '<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">\n'
-                   '<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">\n'
-                   '<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">\n'
-                   '<meta name="apple-mobile-web-app-capable" content="yes">\n'
-                   '<meta name="apple-mobile-web-app-title" content="حويلة">\n'
-                   '<meta name="theme-color" content="#c99a55">\n')
-          if '</head>' in html:
-              html = html.replace('</head>', links + '</head>', 1)
-          else:
-              html = links + html
+          # remove every old icon/manifest link wherever it is
+          html = re.sub(r'<link[^>]*rel="[^"]*(?:apple-touch-icon|manifest|icon)[^"]*"[^>]*>\s*', '', html, flags=re.I)
+          html = re.sub(r"<link[^>]*rel='[^']*(?:apple-touch-icon|manifest|icon)[^']*'[^>]*>\s*", '', html, flags=re.I)
+          root = 'https://hwylah-game.github.io/hwylah/'
+          links = ('\n<link rel="apple-touch-icon" sizes="180x180" href="' + root + 'icon-v2-180.png">'
+                   '\n<link rel="apple-touch-icon-precomposed" sizes="180x180" href="' + root + 'icon-v2-180.png">'
+                   '\n<link rel="icon" type="image/png" sizes="192x192" href="' + root + 'icon-v2-192.png">'
+                   '\n<link rel="icon" type="image/png" sizes="512x512" href="' + root + 'icon-v2-512.png">'
+                   '\n<link rel="manifest" href="' + root + 'manifest.webmanifest">\n')
+          # insert immediately after <head> so iOS sees it first
+          html, n = re.subn(r'(<head[^>]*>)', r'\1' + links, html, count=1, flags=re.I)
+          assert n == 1, 'head tag not found'
+          assert 'icon-v2-180.png' in html[:2000], 'icon link not near top'
+          assert 'icon.svg' not in html, 'svg icon still referenced'
           with open('index.html', 'w', encoding='utf-8') as f:
               f.write(html)
 
-          try:
-              with open('sw.js', encoding='utf-8') as f:
-                  sw = f.read()
-              sw2 = re.sub(r'hwylah-[A-Za-z0-9_-]*', 'hwylah-icons-v3', sw)
-              if sw2 != sw:
-                  with open('sw.js', 'w', encoding='utf-8') as f:
-                      f.write(sw2)
-          except FileNotFoundError:
-              pass
-          print('icons generated, diagonal wins enabled')
+          sw = '''const CACHE='hwylah-v4';
+          const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-v2-180.png','./icon-v2-192.png','./icon-v2-512.png','./apple-touch-icon.png'];
+          self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});
+          self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+          self.addEventListener('fetch',e=>{
+            if(e.request.method!=='GET')return;
+            e.respondWith(fetch(e.request).then(r=>{const copy=r.clone();caches.open(CACHE).then(c=>c.put(e.request,copy));return r}).catch(()=>caches.match(e.request).then(r=>r||caches.match('./index.html'))));
+          });
+          '''
+          with open('sw.js', 'w', encoding='utf-8') as f:
+              f.write(sw)
+          print('icon v2 links placed at top of head')
           PY
-          ls -lh icon-*.png
-          file icon-180.png icon-192.png icon-512.png
+          ls -lh icon-v2-*.png apple-touch-icon*.png
+          file icon-v2-180.png icon-v2-192.png icon-v2-512.png
+          head -c 1200 index.html
 
-      - name: Commit icons
+      - name: Commit icon v2
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add icon-180.png icon-192.png icon-512.png icon-1024.png index.html manifest.webmanifest sw.js ios/Hwylah/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png
+          git add icon-v2-180.png icon-v2-192.png icon-v2-512.png icon-v2-1024.png apple-touch-icon.png apple-touch-icon-precomposed.png index.html manifest.webmanifest sw.js
           if git diff --cached --quiet; then
             echo "No changes"
           else
-            git commit -m "Add real PNG app icons and diagonal wins"
+            git commit -m "Cache-bust home screen icon v2"
             git push
           fi
