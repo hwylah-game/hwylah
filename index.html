@@ -60,6 +60,36 @@ input::placeholder{color:rgba(255,240,214,.55)}input:focus{border-color:#f2c14e}
 <button class="big green" id="mAI"><span>ضد الكمبيوتر</span><span class="dots"><span class="dot w"></span><span class="dot b"></span></span></button>
 <button class="big brown" id="mRandom"><span>خصم عشوائي</span></button>
 <button class="big brown" id="mLocal"><span>لاعبان</span></button>
+
+<!-- قواعد اللعبة -->
+<style>
+.rules{margin-top:14px;background:rgba(62,42,16,.55);border:1px solid rgba(255,235,200,.22);border-radius:18px;overflow:hidden;box-shadow:0 10px 24px rgba(50,32,5,.25)}
+.rules-btn{width:100%;display:flex;align-items:center;justify-content:space-between;padding:15px 18px;background:none;color:#ffe9b8;font-weight:900;font-size:1.05rem}
+.rules-btn .chev{color:#f2c14e;transition:transform .35s ease}
+.rules.open .chev{transform:rotate(180deg)}
+.rules-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s ease}
+.rules.open .rules-body{grid-template-rows:1fr}
+.rules-in{overflow:hidden}
+.rules ul{list-style:none;margin:0;padding:2px 18px 16px;display:grid;gap:9px;color:#fff8ea;font-weight:700;line-height:1.6}
+.rules li{display:flex;gap:9px;align-items:flex-start}
+.rules li::before{content:"";flex:0 0 auto;width:9px;height:9px;margin-top:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#e5a92e);box-shadow:0 2px 5px rgba(0,0,0,.35)}
+</style>
+<script>
+(function(){
+var menu=document.getElementById('menu');if(!menu||document.querySelector('.rules'))return;
+var s=document.createElement('section');s.className='rules';
+s.innerHTML='<button class="rules-btn" type="button" aria-expanded="false"><span>قواعد اللعبة</span><span class="chev">▾</span></button>'
++'<div class="rules-body"><div class="rules-in"><ul>'
++'<li>اللوحة ٩ حفر، وكل لاعب له ٣ حجارة.</li>'
++'<li>حرّك حجرك لأي حفرة فارغة، بالسحب أو الضغط.</li>'
++'<li>الفوز بثلاثة حجارة على خط مستقيم: صف أو عمود أو قطري.</li>'
++'<li>صفّك اللي بديت منه ما يُحسب فوزًا.</li>'
++'</ul></div></div>';
+menu.appendChild(s);
+var btn=s.querySelector('.rules-btn');
+btn.addEventListener('click',function(){var open=s.classList.toggle('open');btn.setAttribute('aria-expanded',open);});
+})();
+</script>
 <div class="panel"><h2>غرفة خاصة</h2>
 <button class="gold" id="create">أنشئ غرفة وخذ الرمز</button>
 <div class="join"><input id="code" maxlength="6" placeholder="رمز الغرفة" aria-label="رمز الغرفة"><button id="join">ادخل</button></div>
