@@ -1,0 +1,51 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'android/**'
+      - '.github/workflows/android.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build release APK (debug-signed)
+        working-directory: android
+        run: gradle assembleRelease --stacktrace
+
+      - name: Prepare Hwylah.apk
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk Hwylah.apk
+          ls -lh Hwylah.apk
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Hwylah-apk
+          path: Hwylah.apk
+
+      - name: Publish to Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create android-v1.0 Hwylah.apk --title "حويلة — تطبيق أندرويد" --notes "تطبيق حويلة لأندرويد. حمّل Hwylah.apk وثبّته مباشرة (قد يطلب السماح بالتثبيت من مصادر خارجية)." || gh release upload android-v1.0 Hwylah.apk --clobber
