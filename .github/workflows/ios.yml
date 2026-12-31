@@ -12,13 +12,13 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
 
       - name: Generate app icon
         run: |
-          python3 -m pip install --quiet pillow
+          python3 -m pip install --quiet --break-system-packages pillow || python3 -m pip install --quiet pillow
           python3 - <<'PY'
           from PIL import Image, ImageDraw
           img = Image.new('RGB', (1024, 1024), (166, 127, 71))
@@ -27,12 +27,8 @@ jobs:
               t = y / 1024
               d.line([(0, y), (1024, y)], fill=(int(207-70*t), int(169-70*t), int(110-55*t)))
           centers = [(256,256),(512,256),(768,256),(256,512),(512,512),(768,512),(256,768),(512,768),(768,768)]
-          d.line([(256,256),(768,256)], fill=(93,66,30), width=18)
-          d.line([(256,512),(768,512)], fill=(93,66,30), width=18)
-          d.line([(256,768),(768,768)], fill=(93,66,30), width=18)
-          d.line([(256,256),(256,768)], fill=(93,66,30), width=18)
-          d.line([(512,256),(512,768)], fill=(93,66,30), width=18)
-          d.line([(768,256),(768,768)], fill=(93,66,30), width=18)
+          for a,b in [((256,256),(768,256)),((256,512),(768,512)),((256,768),(768,768)),((256,256),(256,768)),((512,256),(512,768)),((768,256),(768,768))]:
+              d.line([a,b], fill=(93,66,30), width=18)
           for i,(x,y) in enumerate(centers):
               d.ellipse([x-105,y-105,x+105,y+105], fill=(93,66,30))
               if i < 3:
