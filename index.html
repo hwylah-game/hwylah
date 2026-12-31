@@ -229,3 +229,7 @@ document.addEventListener('DOMContentLoaded',function(){const g=document.getElem
 <script>
 document.addEventListener('DOMContentLoaded',function(){const g=document.getElementById('grid');let down=-1,sup=-1,until=0;const idx=e=>{const h=e.target.closest&&e.target.closest('.hole');return h?[...g.children].indexOf(h):-1};g.addEventListener('pointerdown',e=>{down=idx(e)},true);g.addEventListener('pointerup',e=>{const i=idx(e);if(i>=0&&i===down){sup=i;until=Date.now()+400}},true);g.addEventListener('click',e=>{if(idx(e)===sup&&Date.now()<until){e.stopPropagation();e.preventDefault();sup=-1}},true)});
 </script>
+
+<script>
+window.addEventListener('click',function(e){const h=e.target.closest&&e.target.closest('.hole');if(!h||h.querySelector('.stone'))return;if(!document.querySelector('.hole.sel'))return;const gi=[...document.getElementById('grid').children].indexOf(h);const order=myColor==='W'?[0,1,2,3,4,5,6,7,8]:[8,7,6,5,4,3,2,1,0];e.stopPropagation();e.preventDefault();tap(order[gi])},true);
+</script>
