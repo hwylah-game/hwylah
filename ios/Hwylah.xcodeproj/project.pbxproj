@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		AA1000010000000000000001 /* HwylahApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA2000010000000000000001 /* HwylahApp.swift */; };
 		AA1000020000000000000002 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AA2000030000000000000003 /* Assets.xcassets */; };
+		AA1000030000000000000003 /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = AA8000020000000000000002 /* GoogleMobileAds */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -23,6 +24,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AA1000030000000000000003 /* GoogleMobileAds in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -41,8 +43,8 @@
 			isa = PBXGroup;
 			children = (
 				AA2000010000000000000001 /* HwylahApp.swift */,
-				AA2000030000000000000003 /* Assets.xcassets */,
 				AA2000020000000000000002 /* Info.plist */,
+				AA2000030000000000000003 /* Assets.xcassets */,
 			);
 			path = Hwylah;
 			sourceTree = "<group>";
@@ -71,6 +73,9 @@
 			dependencies = (
 			);
 			name = Hwylah;
+			packageProductDependencies = (
+				AA8000020000000000000002 /* GoogleMobileAds */,
+			);
 			productName = Hwylah;
 			productReference = AA2000040000000000000004 /* Hwylah.app */;
 			productType = "com.apple.product-type.application";
@@ -99,6 +104,9 @@
 				Base,
 			);
 			mainGroup = AA4000010000000000000001;
+			packageReferences = (
+				AA8000010000000000000001 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */,
+			);
 			productRefGroup = AA4000030000000000000003 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -151,14 +159,19 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_STYLE = Manual;
+				CODE_SIGNING_ALLOWED = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Hwylah/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.hwylah.game;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -168,14 +181,19 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_STYLE = Manual;
+				CODE_SIGNING_ALLOWED = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Hwylah/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.hwylah.game;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -203,6 +221,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		AA8000010000000000000001 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googleads/swift-package-manager-google-mobile-ads.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		AA8000020000000000000002 /* GoogleMobileAds */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AA8000010000000000000001 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */;
+			productName = GoogleMobileAds;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = AA5000020000000000000002 /* Project object */;
 }
