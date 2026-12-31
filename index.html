@@ -276,3 +276,19 @@ document.getElementById('exit').onclick=()=>{if(presenceTopic&&client)client.pub
 canTouch=function(){return !over&&(mode==='local'||turn===myColor)};
 sync=function(){if(host&&conn)conn.send({type:'state',board,turn,over,winner,winLine,scores,names})};
 </script>
+
+<style>
+body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .20 0 0 0 0 .07 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(120% 70% at 15% -10%,#ecd3a0 0%,transparent 55%),radial-gradient(90% 60% at 110% 110%,#6f4e22 0%,transparent 55%),repeating-linear-gradient(168deg,rgba(255,240,205,.06) 0 2px,transparent 2px 46px),linear-gradient(158deg,#cfa96e,#b3874c 48%,#8a6534);background-blend-mode:multiply,normal,normal,normal,normal}
+h1{font-family:Georgia,'Times New Roman',serif;letter-spacing:.5px;color:#fff6df;text-shadow:0 2px 0 rgba(90,58,18,.45),0 10px 26px rgba(70,44,10,.45)}
+.board{background:linear-gradient(150deg,rgba(238,211,160,.34),rgba(146,104,52,.28) 55%,rgba(96,64,26,.34)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .19 0 0 0 0 .06 0 0 0 .45 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");border:1px solid rgba(255,240,205,.35);border-radius:28px;box-shadow:inset 0 1px 0 rgba(255,246,220,.5),inset 0 -18px 34px rgba(84,54,16,.28),0 24px 44px rgba(62,38,8,.38)}
+.pit{background:radial-gradient(circle at 50% 38%,#4e3512 0 46%,#6b4a1e 64%,#8a6534 76%,rgba(138,101,52,0) 82%);box-shadow:inset 0 14px 22px rgba(26,15,1,.82),inset 0 -6px 10px rgba(255,230,180,.4),0 1px 0 rgba(255,240,205,.35)}
+.stone{box-shadow:0 12px 18px rgba(48,29,4,.5),inset -9px -12px 18px rgba(0,0,0,.3),inset 8px 9px 14px rgba(255,255,255,.55);animation:stoneIn .28s ease-out}
+@keyframes stoneIn{from{transform:translateY(-7px) scale(.96)}to{transform:none}}
+.hole.sel .stone{transform:translateY(-8px) scale(1.05)}
+.big,.panel,.card,.opts{backdrop-filter:blur(3px)}
+@media(max-width:560px){body{padding:18px 12px 30px}.wrap{max-width:100%}.board{width:min(94vw,520px)}h1{font-size:2.6rem;margin-bottom:16px}.big{padding:16px 18px}.controls button{padding:11px 16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script>
+(function(){let downIdx=-1,downT=0;const gi=e=>{const h=e.target.closest&&e.target.closest('.hole');return h?[...document.getElementById('grid').children].indexOf(h):-1};window.addEventListener('pointerdown',e=>{downIdx=gi(e);downT=Date.now()},true);window.addEventListener('click',e=>{if(e.isTrusted&&gi(e)>=0&&gi(e)===downIdx&&Date.now()-downT<700){const h=e.target.closest('.hole');if(h&&h.querySelector('.stone')){e.stopPropagation();e.preventDefault()}}},true)})();
+</script>
