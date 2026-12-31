@@ -1,8 +1,13 @@
+import GoogleMobileAds
 import SwiftUI
 import WebKit
 
 @main
 struct HwylahApp: App {
+    init() {
+        MobileAds.shared.start()
+    }
+
     var body: some Scene {
         WindowGroup {
             ContentView()
@@ -12,9 +17,27 @@ struct HwylahApp: App {
 
 struct ContentView: View {
     var body: some View {
-        GameWebView()
-            .ignoresSafeArea()
-            .background(Color(red: 0.72, green: 0.53, blue: 0.30))
+        VStack(spacing: 0) {
+            GameWebView()
+            BannerAdView()
+                .frame(width: 320, height: 50)
+        }
+        .background(Color(red: 0.72, green: 0.53, blue: 0.30))
+    }
+}
+
+struct BannerAdView: UIViewRepresentable {
+    func makeUIView(context: Context) -> BannerView {
+        let bannerView = BannerView(adSize: AdSizeBanner)
+        bannerView.adUnitID = "ca-app-pub-9014230305810580/4251443332"
+        bannerView.load(Request())
+        return bannerView
+    }
+
+    func updateUIView(_ uiView: BannerView, context: Context) {
+        if uiView.rootViewController == nil {
+            uiView.rootViewController = uiView.window?.rootViewController
+        }
     }
 }
 
