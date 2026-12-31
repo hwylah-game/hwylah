@@ -292,3 +292,16 @@ h1{font-family:Georgia,'Times New Roman',serif;letter-spacing:.5px;color:#fff6df
 <script>
 (function(){let downIdx=-1,downT=0;const gi=e=>{const h=e.target.closest&&e.target.closest('.hole');return h?[...document.getElementById('grid').children].indexOf(h):-1};window.addEventListener('pointerdown',e=>{downIdx=gi(e);downT=Date.now()},true);window.addEventListener('click',e=>{if(e.isTrusted&&gi(e)>=0&&gi(e)===downIdx&&Date.now()-downT<700){const h=e.target.closest('.hole');if(h&&h.querySelector('.stone')){e.stopPropagation();e.preventDefault()}}},true)})();
 </script>
+
+<script>
+winFor=function(b,c){const home=c==='B'?'0,1,2':'6,7,8';for(const L of LINES){if(L.join(',')===home)continue;if(L.every(i=>b[i]===c))return{c,L}}return null};
+(function(){let drag=null;
+const order=()=>myColor==='W'?[0,1,2,3,4,5,6,7,8]:[8,7,6,5,4,3,2,1,0];
+const holeAt=e=>e.target.closest&&e.target.closest('.hole');
+const boardIdx=h=>order()[[...document.getElementById('grid').children].indexOf(h)];
+window.addEventListener('pointerdown',e=>{const h=holeAt(e);if(!h||!h.querySelector('.stone'))return;const src=boardIdx(h);if(!canTouch()||board[src]!==turn)return;e.preventDefault();e.stopPropagation();sel=src;render();const holes=document.querySelectorAll('.hole'),cur=holes[[...document.getElementById('grid').children].indexOf(h)],stone=cur.querySelector('.stone'),r=stone.getBoundingClientRect();const ghost=stone.cloneNode();ghost.style.cssText='position:fixed;left:0;top:0;width:'+r.width+'px;height:'+r.height+'px;z-index:999;pointer-events:none;margin:0;transform:translate('+(e.clientX-r.width/2)+'px,'+(e.clientY-r.height/2)+'px) scale(1.08)';document.body.appendChild(ghost);stone.style.opacity='.25';drag={src,ghost,w:r.width,h:r.height,id:e.pointerId}},true);
+window.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;e.preventDefault();drag.ghost.style.transform='translate('+(e.clientX-drag.w/2)+'px,'+(e.clientY-drag.h/2)+'px) scale(1.08)';const el=document.elementFromPoint(e.clientX,e.clientY),h=el&&el.closest?el.closest('.hole'):null;document.querySelectorAll('.hole').forEach(x=>x.classList.toggle('dest',x===h&&!x.querySelector('.stone')))},true);
+function endDrag(e){if(!drag||e.pointerId!==drag.id)return;const src=drag.src;drag.ghost.remove();drag=null;e.preventDefault();e.stopPropagation();const el=document.elementFromPoint(e.clientX,e.clientY),h=el&&el.closest?el.closest('.hole'):null;if(h&&!h.querySelector('.stone')){sel=src;tap(boardIdx(h))}else{sel=src;render()}}
+window.addEventListener('pointerup',endDrag,true);window.addEventListener('pointercancel',endDrag,true);
+})();
+</script>
