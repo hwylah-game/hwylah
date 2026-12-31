@@ -6,7 +6,7 @@ on:
     paths:
       - 'ios/**'
       - '.github/workflows/ios.yml'
-      - 'icon-1024.png'
+      - 'icon-v2-1024.png'
 
 permissions:
   contents: write
@@ -17,14 +17,65 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Use app icon
+      - name: Generate full opaque app icon set
         run: |
-          mkdir -p ios/Hwylah/Assets.xcassets/AppIcon.appiconset
-          if [ -f icon-1024.png ]; then
-            cp icon-1024.png ios/Hwylah/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png
-          fi
+          python3 -m pip install --quiet --break-system-packages pillow || python3 -m pip install --quiet pillow
+          python3 - <<'PY'
+          import json, os, plistlib
+          from PIL import Image
+
+          src = Image.open('icon-v2-1024.png')
+          # flatten any alpha onto sand so the icon is fully opaque
+          bg = Image.new('RGB', src.size, (222, 178, 105))
+          if src.mode in ('RGBA', 'LA'):
+              bg.paste(src, mask=src.split()[-1])
+          else:
+              bg.paste(src.convert('RGB'))
+          base = bg
+          assert base.size == (1024, 1024), base.size
+          out = 'ios/Hwylah/Assets.xcassets/AppIcon.appiconset'
+          os.makedirs(out, exist_ok=True)
+          slots = [
+              ('iphone', '20x20', '2x', 40), ('iphone', '20x20', '3x', 60),
+              ('iphone', '29x29', '2x', 58), ('iphone', '29x29', '3x', 87),
+              ('iphone', '40x40', '2x', 80), ('iphone', '40x40', '3x', 120),
+              ('iphone', '60x60', '2x', 120), ('iphone', '60x60', '3x', 180),
+              ('ipad', '20x20', '1x', 20), ('ipad', '20x20', '2x', 40),
+              ('ipad', '29x29', '1x', 29), ('ipad', '29x29', '2x', 58),
+              ('ipad', '40x40', '1x', 40), ('ipad', '40x40', '2x', 80),
+              ('ipad', '76x76', '1x', 76), ('ipad', '76x76', '2x', 152),
+              ('ipad', '83.5x83.5', '2x', 167),
+              ('ios-marketing', '1024x1024', '1x', 1024),
+          ]
+          images = []
+          for idiom, size, scale, px in slots:
+              name = f'AppIcon{size}@{scale}.png'
+              img = base.resize((px, px), Image.LANCZOS)
+              assert img.mode == 'RGB'
+              img.save(os.path.join(out, name), optimize=True)
+              images.append({'idiom': idiom, 'size': size, 'scale': scale, 'filename': name})
+          contents = {'images': images, 'info': {'author': 'xcode', 'version': 1}}
+          with open(os.path.join(out, 'Contents.json'), 'w') as f:
+              json.dump(contents, f, indent=2)
+          # verify every generated icon is opaque RGB
+          for entry in images:
+              im = Image.open(os.path.join(out, entry['filename']))
+              assert im.mode == 'RGB', (entry['filename'], im.mode)
+              print(entry['filename'], im.size, im.mode)
+
+          # Info.plist: declare the icon explicitly
+          plist_path = 'ios/Hwylah/Info.plist'
+          with open(plist_path, 'rb') as f:
+              plist = plistlib.load(f)
+          plist['CFBundleIconName'] = 'AppIcon'
+          plist['CFBundleIcons'] = {'CFBundlePrimaryIcon': {'CFBundleIconName': 'AppIcon', 'CFBundleIconFiles': ['AppIcon60x60', 'AppIcon76x76']}}
+          plist['CFBundleIcons~ipad'] = {'CFBundlePrimaryIcon': {'CFBundleIconName': 'AppIcon', 'CFBundleIconFiles': ['AppIcon76x76', 'AppIcon83.5x83.5']}}
+          with open(plist_path, 'wb') as f:
+              plistlib.dump(plist, f)
+          print('Info.plist CFBundleIconName =', plist['CFBundleIconName'])
+          PY
           ls -lh ios/Hwylah/Assets.xcassets/AppIcon.appiconset/
-          file ios/Hwylah/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png
+          cat ios/Hwylah/Assets.xcassets/AppIcon.appiconset/Contents.json
 
       - name: Build unsigned app
         run: |
@@ -39,17 +90,46 @@ jobs:
             CODE_SIGN_IDENTITY="" \
             build
 
-      - name: Package IPA
+      - name: Package and verify IPA icon
         run: |
           APP=$(find build -name 'Hwylah.app' -type d | head -n 1)
           echo "App: $APP"
           test -n "$APP"
           ls -la "$APP"
+          test -f "$APP/Assets.car"
+          plutil -p "$APP/Info.plist"
+          plutil -extract CFBundleIconName raw "$APP/Info.plist"
           mkdir -p Payload
           cp -R "$APP" Payload/
           zip -r Hwylah.ipa Payload
           ls -lh Hwylah.ipa
-          unzip -l Hwylah.ipa | head -n 30
+          unzip -l Hwylah.ipa
+          rm -rf verify && mkdir verify && unzip -q Hwylah.ipa -d verify
+          ls -la verify/Payload/Hwylah.app/
+          python3 - <<'PY'
+          import glob, os, plistlib
+          from PIL import Image
+          app = 'verify/Payload/Hwylah.app'
+          with open(os.path.join(app, 'Info.plist'), 'rb') as f:
+              plist = plistlib.load(f)
+          print('CFBundleIconName:', plist.get('CFBundleIconName'))
+          print('CFBundleIcons:', plist.get('CFBundleIcons'))
+          assert plist.get('CFBundleIconName') == 'AppIcon'
+          assert os.path.getsize(os.path.join(app, 'Assets.car')) > 10000, 'Assets.car too small'
+          print('Assets.car bytes:', os.path.getsize(os.path.join(app, 'Assets.car')))
+          icons = sorted(glob.glob(os.path.join(app, 'AppIcon*.png')))
+          print('loose icon files:', [os.path.basename(i) for i in icons])
+          assert icons, 'no AppIcon png files inside IPA'
+          for path in icons:
+              im = Image.open(path)
+              if im.mode in ('RGBA', 'LA'):
+                  alpha = im.split()[-1].getextrema()
+                  print(os.path.basename(path), im.size, im.mode, 'alpha extrema', alpha)
+                  assert alpha[0] == 255, f'{path} has transparent pixels'
+              else:
+                  print(os.path.basename(path), im.size, im.mode, 'opaque')
+          print('IPA icon verified: present and opaque')
+          PY
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
