@@ -397,3 +397,7 @@ h1{background:linear-gradient(180deg,#fffdf2 0%,#ffe9ad 30%,#d99a2b 72%,#8a5a10 
 @keyframes boardIn{from{opacity:0;transform:translateY(14px) scale(.975)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){#menu>*,.board{animation:none}}
 </style>
+
+<script>
+winFor=function(b,c){const home=c==='B'?'0,1,2':'6,7,8';const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8]];for(const L of lines){if(L.join(',')===home)continue;if(L.every(i=>b[i]===c))return{c,L}}return null};
+</script>
