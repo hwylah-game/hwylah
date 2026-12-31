@@ -305,3 +305,25 @@ function endDrag(e){if(!drag||e.pointerId!==drag.id)return;const src=drag.src;dr
 window.addEventListener('pointerup',endDrag,true);window.addEventListener('pointercancel',endDrag,true);
 })();
 </script>
+
+<style>
+.board svg line:nth-child(7),.board svg line:nth-child(8){display:none}
+.controls #again{font-size:1.15rem;padding:14px 34px;box-shadow:0 10px 24px rgba(62,38,8,.4);animation:againPulse 1.1s ease-in-out infinite alternate}
+@keyframes againPulse{from{transform:scale(1)}to{transform:scale(1.06)}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+let drawTimer=null;
+function restart(){const b=document.getElementById('again');if(b)b.click()}
+new MutationObserver(function(){
+ const s=document.getElementById('status').textContent.trim();
+ const again=document.getElementById('again');
+ if(s==='تعادل'){
+  if(again){again.hidden=false;again.textContent='جولة جديدة'}
+  if(!drawTimer)drawTimer=setTimeout(function(){drawTimer=null;if(document.getElementById('status').textContent.trim()==='تعادل')restart()},1800);
+ }else if(s.indexOf('فزت')>=0||s.indexOf('خسرت')>=0||s.indexOf('فاز')>=0){
+  if(again){again.hidden=false;again.textContent='إعادة اللعب'}
+ }
+}).observe(document.getElementById('status'),{childList:true,characterData:true,subtree:true});
+});
+</script>
