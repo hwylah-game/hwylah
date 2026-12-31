@@ -1,0 +1,159 @@
+name: iOS IPA Linux
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/ios-linux.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq build-essential fakeroot git perl zip curl python3-pip libxml2-dev > /dev/null
+          python3 -m pip install --quiet --break-system-packages pillow || python3 -m pip install --quiet pillow
+
+      - name: Install Theos
+        run: |
+          export THEOS=$HOME/theos
+          bash -c "$(curl -fsSL https://raw.githubusercontent.com/theos/theos/master/bin/install-theos)" || true
+          ls -la $HOME/theos || true
+          if [ ! -d "$HOME/theos/sdks" ] || [ -z "$(ls -A $HOME/theos/sdks 2>/dev/null)" ]; then
+            git clone --depth=1 https://github.com/theos/sdks.git $HOME/theos/sdks-tmp && mkdir -p $HOME/theos/sdks && cp -R $HOME/theos/sdks-tmp/*.sdk $HOME/theos/sdks/ || true
+          fi
+          ls $HOME/theos/sdks
+          ls $HOME/theos/toolchain/linux/iphone/bin | head
+
+      - name: Create app sources
+        run: |
+          mkdir -p app/Resources
+          cat > app/main.m <<'EOF'
+          #import <UIKit/UIKit.h>
+          #import <WebKit/WebKit.h>
+          @interface AppDelegate : UIResponder <UIApplicationDelegate>
+          @property (strong, nonatomic) UIWindow *window;
+          @end
+          @implementation AppDelegate
+          - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+            self.window = [[UIWindow alloc] initWithFrame:[UIScreen mainScreen].bounds];
+            UIViewController *vc = [[UIViewController alloc] init];
+            WKWebViewConfiguration *config = [[WKWebViewConfiguration alloc] init];
+            config.allowsInlineMediaPlayback = YES;
+            WKWebView *web = [[WKWebView alloc] initWithFrame:self.window.bounds configuration:config];
+            web.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
+            web.scrollView.bounces = NO;
+            web.backgroundColor = [UIColor colorWithRed:0.85 green:0.68 blue:0.42 alpha:1.0];
+            [web loadRequest:[NSURLRequest requestWithURL:[NSURL URLWithString:@"https://hwylah-game.github.io/hwylah/"]]];
+            [vc.view addSubview:web];
+            self.window.rootViewController = vc;
+            [self.window makeKeyAndVisible];
+            return YES;
+          }
+          @end
+          int main(int argc, char *argv[]) {
+            @autoreleasepool {
+              return UIApplicationMain(argc, argv, nil, NSStringFromClass([AppDelegate class]));
+            }
+          }
+          EOF
+          cat > app/Makefile <<'EOF'
+          TARGET := iphone:clang:latest:15.0
+          ARCHS = arm64
+          include $(THEOS)/makefiles/common.mk
+          APPLICATION_NAME = Hwylah
+          Hwylah_FILES = main.m
+          Hwylah_FRAMEWORKS = UIKit WebKit
+          Hwylah_CFLAGS = -fobjc-arc
+          Hwylah_CODESIGN_FLAGS = -S
+          include $(THEOS_MAKE_PATH)/application.mk
+          EOF
+          cat > app/Resources/Info.plist <<'EOF'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>CFBundleDevelopmentRegion</key><string>ar</string>
+            <key>CFBundleDisplayName</key><string>حويلة</string>
+            <key>CFBundleExecutable</key><string>Hwylah</string>
+            <key>CFBundleIdentifier</key><string>com.hwylah.game</string>
+            <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+            <key>CFBundleName</key><string>حويلة</string>
+            <key>CFBundlePackageType</key><string>APPL</string>
+            <key>CFBundleShortVersionString</key><string>1.0</string>
+            <key>CFBundleVersion</key><string>1</string>
+            <key>LSRequiresIPhoneOS</key><true/>
+            <key>MinimumOSVersion</key><string>15.0</string>
+            <key>UIDeviceFamily</key><array><integer>1</integer><integer>2</integer></array>
+            <key>UIRequiresFullScreen</key><true/>
+            <key>UILaunchScreen</key><dict><key>UIColorName</key><string></string></dict>
+            <key>UISupportedInterfaceOrientations</key><array><string>UIInterfaceOrientationPortrait</string></array>
+            <key>CFBundleIcons</key><dict><key>CFBundlePrimaryIcon</key><dict><key>CFBundleIconFiles</key><array><string>AppIcon60x60</string><string>AppIcon76x76</string></array></dict></dict>
+          </dict>
+          </plist>
+          EOF
+          python3 - <<'PY'
+          from PIL import Image, ImageDraw
+          def icon(size, path):
+              img = Image.new('RGB', (size, size), (166, 127, 71))
+              d = ImageDraw.Draw(img)
+              for y in range(size):
+                  t = y / size
+                  d.line([(0, y), (size, y)], fill=(int(232-108*t), int(194-104*t), int(132-92*t)))
+              s = size / 1024
+              centers = [(256,256),(512,256),(768,256),(256,512),(512,512),(768,512),(256,768),(512,768),(768,768)]
+              for a,b in [((256,256),(768,256)),((256,512),(768,512)),((256,768),(768,768)),((256,256),(256,768)),((512,256),(512,768)),((768,256),(768,768))]:
+                  d.line([(a[0]*s,a[1]*s),(b[0]*s,b[1]*s)], fill=(84,54,16), width=max(2,int(18*s)))
+              for i,(x,y) in enumerate(centers):
+                  x,y,r = x*s, y*s, 105*s
+                  d.ellipse([x-r,y-r,x+r,y+r], fill=(84,54,16))
+                  r2 = 88*s
+                  if i < 3:
+                      d.ellipse([x-r2,y-r2,x+r2,y+r2], fill=(29,34,48))
+                      d.ellipse([x-52*s,y-62*s,x-8*s,y-18*s], fill=(154,167,189))
+                  elif i > 5:
+                      d.ellipse([x-r2,y-r2,x+r2,y+r2], fill=(253,246,227))
+                      d.ellipse([x-52*s,y-62*s,x-8*s,y-18*s], fill=(255,255,255))
+              img.save(path)
+          icon(120, 'app/Resources/AppIcon60x60@2x.png')
+          icon(180, 'app/Resources/AppIcon60x60@3x.png')
+          icon(152, 'app/Resources/AppIcon76x76@2x.png')
+          icon(167, 'app/Resources/AppIcon83.5x83.5@2x.png')
+          icon(1024, 'app/Resources/AppIcon1024.png')
+          PY
+
+      - name: Build app
+        run: |
+          export THEOS=$HOME/theos
+          cd app
+          make clean || true
+          make stage FINALPACKAGE=1
+          find .theos -name 'Hwylah.app' -type d
+          APP=$(find .theos -name 'Hwylah.app' -type d | head -n 1)
+          test -n "$APP"
+          ls -la "$APP"
+          cd ..
+          mkdir -p Payload
+          cp -R "app/$APP" Payload/
+          zip -r Hwylah.ipa Payload
+          ls -lh Hwylah.ipa
+          unzip -l Hwylah.ipa | head -n 30
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Hwylah-IPA
+          path: Hwylah.ipa
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create ios-v1 Hwylah.ipa --title "حويلة iOS" --notes "Unsigned IPA for AltStore/SideStore sideload." || gh release upload ios-v1 Hwylah.ipa --clobber
