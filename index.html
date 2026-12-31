@@ -443,3 +443,262 @@ winFor=function(b,c){const home=c==='B'?'0,1,2':'6,7,8';const lines=[[0,1,2],[3,
 
 <style>.credit{margin-top:26px;text-align:center;color:rgba(255,233,184,.72);font-size:.85rem;font-weight:700;letter-spacing:.02em}.credit::before{content:"";display:block;width:44px;height:2px;margin:0 auto 10px;border-radius:2px;background:linear-gradient(90deg,transparent,#f2c14e,transparent)}</style>
 <script>(function(){var menu=document.getElementById('menu');if(!menu||document.querySelector('.credit'))return;var f=document.createElement('footer');f.className='credit';f.textContent='سلطان الحربي';menu.appendChild(f);})();</script>
+
+
+<script>
+/* Hwylah reliability patch: one multiplayer transport and bounded AI search. */
+window.addEventListener('load', function () {
+  const $ = id => document.getElementById(id);
+  const BASE = 'https://ntfy.sh';
+  const LOBBY = 'hwylah-v3-lobby';
+  let roomStream = null, lobbyStream = null, helloTimer = null, lobbyTimer = null, joinTimer = null;
+  let clientId = '', roomTopic = '', hostId = '', guestId = '', queueStarted = 0, roomCode = '';
+  let roomMode = 'private', roomHost = false, queueActive = false, receivedState = false;
+  const seen = new Set();
+  const token = n => Array.from({length:n}, () => 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*32)]).join('');
+  const net = message => { $('net').textContent = message; };
+  const stopLobby = () => {
+    queueActive = false;
+    if (lobbyTimer) clearInterval(lobbyTimer);
+    lobbyTimer = null;
+    if (lobbyStream) lobbyStream.close();
+    lobbyStream = null;
+  };
+  const cleanup = () => {
+    stopLobby();
+    if (roomStream) roomStream.close();
+    roomStream = null;
+    if (helloTimer) clearInterval(helloTimer);
+    if (joinTimer) clearTimeout(joinTimer);
+    helloTimer = joinTimer = null;
+    seen.clear();
+    if (conn) conn.open = false;
+    conn = null; peer = null; hostId = ''; guestId = '';
+  };
+  const post = (topic, data) => fetch(BASE + '/' + topic, {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify(Object.assign({from:clientId, mid:token(14), ts:Date.now()}, data))
+  }).then(r => { if (!r.ok) throw new Error('relay '+r.status); }).catch(() => {
+    if (!$('game').hidden) $('status').textContent = 'مشكلة مؤقتة في الاتصال… نحاول مجددًا';
+    else net('تعذر الوصول لخدمة الاتصال، تحقق من الإنترنت وحاول مجددًا');
+  });
+  const send = data => {
+    if (!roomTopic) return Promise.resolve();
+    if (roomHost && data.type === 'state' && !guestId) return Promise.resolve();
+    return post(roomTopic, Object.assign({}, data, {to: roomHost ? guestId : hostId}));
+  };
+  function handleRoomMessage(d) {
+    if (!d || d.from === clientId) return;
+    if (roomHost) {
+      if (d.type === 'hello') {
+        if (guestId && guestId !== d.from) return;
+        guestId = d.from;
+        stopLobby();
+      } else if (!guestId || d.from !== guestId) return;
+    } else {
+      if (d.type === 'state') {
+        if (hostId && hostId !== d.from) return;
+        if (d.to && d.to !== clientId) return;
+        hostId = d.from;
+        receivedState = true;
+        if (helloTimer) { clearInterval(helloTimer); helloTimer = null; }
+        if (joinTimer) { clearTimeout(joinTimer); joinTimer = null; }
+      } else if (hostId && d.from !== hostId) return;
+    }
+    if (d.mid) {
+      if (seen.has(d.mid)) return;
+      seen.add(d.mid);
+      if (seen.size > 300) seen.clear();
+    }
+    if (roomHost && d.type === 'hello') {
+      names.W = (d.name || 'لاعب').slice(0,20);
+      if ($('game').hidden) start(roomMode);
+      sync(); render();
+      return;
+    }
+    if (roomHost && d.type === 'move' && turn === 'W') {
+      if (doMove('W', d.m)) sync();
+      return;
+    }
+    if (roomHost && d.type === 'again') { newRound(); sync(); return; }
+    if (roomHost && d.type === 'reset') { scores={B:0,W:0}; newRound(); sync(); return; }
+    if (!roomHost && d.type === 'state') {
+      if ($('game').hidden) { $('menu').hidden=true; $('game').hidden=false; $('aiOpts').hidden=true; }
+      board=d.board; turn=d.turn; over=d.over; winner=d.winner; winLine=d.winLine;
+      scores=d.scores; names=d.names; sel=null; render();
+    }
+  }
+  function openRoom(code, isHost, mode) {
+    cleanup();
+    roomCode = code; roomTopic = 'hwylah-v3-room-' + code.toLowerCase();
+    roomMode = mode; roomHost = isHost; host = isHost;
+    myColor = isHost ? 'B' : 'W'; clientId = token(18); receivedState = false;
+    const handlers = {};
+    conn = {
+      open:false,
+      on:(event, fn) => { handlers[event] = fn; },
+      send,
+      close:cleanup
+    };
+    peer = {destroy:cleanup};
+    wire(conn);
+    roomStream = new EventSource(BASE + '/' + roomTopic + '/sse?since=' + (Math.floor(Date.now()/1000)-5));
+    roomStream.onopen = () => {
+      if (!conn) return;
+      conn.open = true;
+      if (isHost) {
+        names.B = myName(); names.W = 'بانتظار لاعب';
+        start(mode);
+        $('status').textContent = 'بانتظار اللاعب الآخر…';
+      } else {
+        const hello = () => post(roomTopic, {type:'hello', name:myName()});
+        hello();
+        helloTimer = setInterval(() => { if (!receivedState) hello(); }, 2500);
+      }
+    };
+    roomStream.onmessage = event => {
+      let envelope, data;
+      try {
+        envelope = JSON.parse(event.data);
+        if (envelope.event !== 'message') return;
+        data = JSON.parse(envelope.message);
+      } catch (_) { return; }
+      handleRoomMessage(data);
+    };
+    roomStream.onerror = () => {
+      if (conn) conn.open = false;
+      if (!$('game').hidden) $('status').textContent = 'الاتصال غير مستقر… نحاول إعادة الاتصال';
+      else net('جارٍ إعادة الاتصال…');
+    };
+    if (!isHost) {
+      joinTimer = setTimeout(() => {
+        if (!receivedState) {
+          cleanup();
+          if (mode === 'random') {
+            net('لم يكتمل الاتصال، نعيد البحث عن خصم…');
+            setTimeout(beginRandom, 1200);
+          } else net('لم نجد الغرفة. تأكد من الرمز وأن صاحب الغرفة متصل.');
+        }
+      }, 18000);
+    }
+  }
+  function beginRandom() {
+    cleanup();
+    roomHost = true; host = true; roomMode = 'random';
+    roomCode = token(6); queueStarted = Date.now(); clientId = token(18);
+    openRoom(roomCode, true, 'random');
+    queueActive = true;
+    const listen = () => {
+      if (!queueActive) return;
+      if (!lobbyStream) {
+        lobbyStream = new EventSource(BASE + '/' + LOBBY + '/sse?since=' + (Math.floor(Date.now()/1000)-5));
+        lobbyStream.onmessage = event => {
+          let env, d;
+          try { env=JSON.parse(event.data); if(env.event!=='message') return; d=JSON.parse(env.message); } catch (_) { return; }
+          if (!queueActive || !d || d.type!=='wait' || d.from===clientId || !d.code) return;
+          if (Date.now() - Number(d.ts || 0) > 12000) return;
+          const otherStart = Number(d.started || d.ts || 0);
+          if (queueStarted < otherStart || (queueStarted === otherStart && clientId < d.from)) return;
+          const chosen = d.code;
+          stopLobby();
+          cleanup();
+          net('وجدنا خصمًا… جاري الاتصال');
+          openRoom(chosen, false, 'random');
+        };
+        lobbyStream.onerror = () => { if (queueActive) net('البحث مستمر… إعادة الاتصال بخدمة المطابقة'); };
+        lobbyStream.onopen = () => publishWait();
+      }
+    };
+    function publishWait() {
+      if (!queueActive) return;
+      post(LOBBY, {type:'wait', code:roomCode, started:queueStarted});
+    }
+    listen();
+    lobbyTimer = setInterval(publishWait, 3500);
+    net('جارٍ البحث عن خصم…');
+  }
+  $('create').onclick = () => {
+    const code = token(6);
+    $('code').value = code;
+    net('جارٍ إنشاء الغرفة…');
+    openRoom(code, true, 'private');
+  };
+  $('join').onclick = () => {
+    const code = $('code').value.trim().toUpperCase();
+    if (!/^[A-HJ-NP-Z2-9]{6}$/.test(code)) { net('أدخل رمزًا صحيحًا من 6 أحرف وأرقام'); return; }
+    net('جارٍ الدخول…');
+    openRoom(code, false, 'private');
+  };
+  $('mRandom').onclick = beginRandom;
+  $('exit').onclick = () => {
+    cleanup();
+    $('game').hidden=true; $('menu').hidden=false; $('net').textContent='';
+    if ($('shareRow')) $('shareRow').hidden=true;
+  };
+  window.canTouch = function () {
+    if (over) return false;
+    if (mode === 'local') return true;
+    if (mode === 'ai') return turn === myColor;
+    return !!(conn && conn.open && (roomHost ? guestId : hostId) && turn === myColor);
+  };
+  // Transposition-cached alpha-beta search avoids repeatedly exploring the same board.
+  function orderedMoves(b, c) {
+    return moves(b,c).map(m => {
+      const next=apply(b,c,m);
+      const win=winFor(next,c) ? 100 : 0;
+      const block=winFor(next,other(c)) ? 30 : 0;
+      const center=m[1]===4 ? 5 : 0;
+      return {m, score:win+block+center};
+    }).sort((a,b)=>b.score-a.score).map(x=>x.m);
+  }
+  function search(b,c,root,depth,alpha,beta,path,cache) {
+    const w=winFor(b,root) || winFor(b,other(root));
+    if (w) return w.c===root ? 100+depth : -100-depth;
+    if (depth<=0) return heur(b,root);
+    const state=b.map(x=>x||'.').join('')+c;
+    if (path.has(state)) return 0;
+    const key=state+'|'+depth;
+    if (cache.has(key)) return cache.get(key);
+    path.add(state);
+    let best=c===root ? -Infinity : Infinity;
+    let cut=false;
+    for (const m of orderedMoves(b,c)) {
+      const value=search(apply(b,c,m),other(c),root,depth-1,alpha,beta,path,cache);
+      if (c===root) { best=Math.max(best,value); alpha=Math.max(alpha,best); }
+      else { best=Math.min(best,value); beta=Math.min(beta,best); }
+      if (beta<=alpha) { cut=true; break; }
+    }
+    path.delete(state);
+    if (!cut) cache.set(key,best);
+    return best;
+  }
+  let aiTimer=null, aiEpoch=0;
+  window.aiMove = function () {
+    if (mode!=='ai' || over || turn===myColor) return;
+    const c=other(myColor), options=moves(board,c);
+    if (!options.length) return;
+    const pick=a=>a[Math.floor(Math.random()*a.length)];
+    let chosen;
+    if (diff==='easy' && Math.random()<0.75) chosen=pick(options);
+    else {
+      const depth=diff==='hard' ? 7 : diff==='medium' ? 4 : 2;
+      const cache=new Map(); let best=-Infinity, candidates=[];
+      for (const m of orderedMoves(board,c)) {
+        const value=search(apply(board,c,m),other(c),c,depth-1,-Infinity,Infinity,new Set(),cache);
+        if (value>best) { best=value; candidates=[m]; }
+        else if (value===best) candidates.push(m);
+      }
+      chosen=pick(candidates.length?candidates:options);
+    }
+    if (doMove(c,chosen)) maybeAI();
+  };
+  window.maybeAI = function () {
+    if (aiTimer) clearTimeout(aiTimer);
+    const epoch=++aiEpoch;
+    if (mode==='ai' && !over && turn!==myColor) {
+      aiTimer=setTimeout(() => { if (epoch===aiEpoch) window.aiMove(); }, 180);
+    }
+  };
+});
+</script>
