@@ -168,7 +168,7 @@ function aiMove(){
  let chosen;
  if(diff==='easy'&&Math.random()<.75)chosen=pick(ms);
  else{
-  const depth=diff==='hard'?7:diff==='medium'?4:2;
+  const depth=diff==='hard'?6:diff==='medium'?4:2;
   const cache=new Map();let bestScore=-Infinity,best=[];
   const ordered=ms.slice().sort((x,y)=>(y[1]===4?1:0)-(x[1]===4?1:0));
   for(const move of ordered){
