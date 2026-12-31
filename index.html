@@ -387,3 +387,13 @@ h1{font-size:4rem;background:linear-gradient(180deg,#fff8e2 8%,#f3d38a 48%,#b982
 .hole.dest .pit{box-shadow:0 0 0 5px rgba(46,230,168,.95),0 0 28px rgba(46,230,168,.55),inset 0 18px 28px rgba(18,9,0,.9)}
 .hole.win .pit{box-shadow:0 0 0 6px #ffd97a,0 0 44px rgba(255,205,92,.95),inset 0 18px 28px rgba(18,9,0,.9)}
 </style>
+
+<style>
+h1{background:linear-gradient(180deg,#fffdf2 0%,#ffe9ad 30%,#d99a2b 72%,#8a5a10 100%);-webkit-background-clip:text;background-clip:text}
+#menu>*{animation:riseIn .65s cubic-bezier(.22,1.2,.32,1) both}
+#menu>*:nth-child(2){animation-delay:.05s}#menu>*:nth-child(3){animation-delay:.11s}#menu>*:nth-child(4){animation-delay:.17s}#menu>*:nth-child(5){animation-delay:.23s}#menu>*:nth-child(6){animation-delay:.29s}#menu>*:nth-child(7){animation-delay:.35s}
+.board{animation:boardIn .55s cubic-bezier(.22,1.25,.32,1) both}
+@keyframes riseIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes boardIn{from{opacity:0;transform:translateY(14px) scale(.975)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#menu>*,.board{animation:none}}
+</style>
