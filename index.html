@@ -284,7 +284,7 @@ function tryRandom(slot=0,token){
  const lobbyId='hwylah-lobby-'+slot;
  $('net').textContent='جارٍ البحث عن خصم…';
  const p=new Peer(lobbyId,peerOptions());peer=p;
- p.on('open',()=>{if(peer===p)$('net').textContent='بانتظار لاعب آخر…'});
+ p.on('open',()=>{if(peer===p){host=true;myColor='B';$('net').textContent='بانتظار لاعب آخر…'}});
  p.on('connection',c=>{
   if(peer!==p)return;
   if(conn){c.on('open',()=>{c.send({type:'busy'});setTimeout(()=>c.close(),120)});return}
