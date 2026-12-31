@@ -247,7 +247,7 @@ function wire(c){
    scores=d.scores||{B:0,W:0};names=d.names||names;sel=null;render();
   }
  });
- c.on('close',()=>{if(conn===c&&!$('game').hidden)$('status').textContent='انقطع الاتصال'});
+ c.on('close',()=>{if(conn===c){conn=null;if(!$('game').hidden)$('status').textContent='انقطع الاتصال'}});
  c.on('error',()=>{if(conn===c)$('net').textContent='تعذر الاتصال؛ حاول مجددًا'});
 }
 function startPrivateHost(code,attempt=0){
@@ -257,7 +257,7 @@ function startPrivateHost(code,attempt=0){
  p.on('open',()=>{if(peer===p)$('net').textContent='رمزك: '+code+' — شاركه مع صديقك، وبانتظاره…'});
  p.on('connection',c=>{
   if(peer!==p)return;
-  if(conn&&conn.open){c.on('open',()=>{c.send({type:'busy'});setTimeout(()=>c.close(),100)});return}
+  if(conn){c.on('open',()=>{c.send({type:'busy'});setTimeout(()=>c.close(),100)});return}
   wire(c);
  });
  p.on('error',e=>{
@@ -287,7 +287,7 @@ function tryRandom(slot=0,token){
  p.on('open',()=>{if(peer===p)$('net').textContent='بانتظار لاعب آخر…'});
  p.on('connection',c=>{
   if(peer!==p)return;
-  if(conn&&conn.open){c.on('open',()=>{c.send({type:'busy'});setTimeout(()=>c.close(),120)});return}
+  if(conn){c.on('open',()=>{c.send({type:'busy'});setTimeout(()=>c.close(),120)});return}
   host=true;myColor='B';wire(c);
  });
  p.on('error',e=>{
