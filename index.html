@@ -239,6 +239,16 @@ input::placeholder{color:rgba(255,240,214,.55)}input:focus{border-color:#f2c14e}
 }
 @media(prefers-reduced-motion:reduce){#game .stone{transition:none}}
 </style>
+
+<style id="hwylah-board-grid-layer-fix">
+#game .board:after{
+ inset:9%;z-index:1;border-radius:8px;
+ background:radial-gradient(ellipse at 48% 42%,#176b54 0%,#0b503e 68%,#073b30 100%);
+}
+#game .board svg{z-index:2}
+#game .grid{z-index:3;background:none}
+#game .hole{background:transparent;border:0;box-shadow:none}
+</style>
 </head><body><main class="wrap">
 <section id="menu"><h1>حويلة</h1>
 <input id="name" maxlength="20" placeholder="لاعب" autocomplete="name" aria-label="اسمك">
