@@ -1157,3 +1157,185 @@ body:has(#game:not([hidden])) .wrap{max-width:680px}
  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 0 0 1px rgba(255,222,157,.34),0 0 20px rgba(82,231,181,.24),0 12px 25px rgba(0,0,0,.32);
 }
 </style>
+
+
+<style id="hwylah-reference-wood-board-v2">
+/* Rebuild the playing board around the supplied reference: carved honey wood,
+   bronze layered frame, inset emerald wells and polished ivory/obsidian pieces. */
+#game .board{
+  position:relative!important;
+  isolation:isolate!important;
+  width:min(96vw,600px)!important;
+  aspect-ratio:1!important;
+  margin:10px auto 14px!important;
+  padding:0!important;
+  border:12px solid transparent!important;
+  border-radius:34px!important;
+  background:
+    linear-gradient(145deg,#f8d99a 0%,#b87932 13%,#f1c16d 27%,#9b5e25 52%,#e6b45e 77%,#70421c 100%) padding-box,
+    linear-gradient(145deg,#fff0bd 0%,#a96828 22%,#f5d08a 48%,#6f3d19 76%,#e9bc70 100%) border-box!important;
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,.85),
+    inset 0 -10px 18px rgba(65,34,8,.34),
+    0 0 0 2px rgba(255,220,151,.55),
+    0 18px 34px rgba(0,0,0,.42)!important;
+  overflow:hidden!important;
+}
+#game .board:before{
+  content:""!important;
+  position:absolute!important;
+  inset:5px!important;
+  border:2px solid rgba(255,225,164,.75)!important;
+  border-radius:23px!important;
+  box-shadow:inset 0 0 0 3px rgba(91,49,17,.45),inset 0 2px 0 rgba(255,255,255,.55)!important;
+  z-index:4!important;
+  pointer-events:none!important;
+}
+#game .board:after{
+  content:""!important;
+  position:absolute!important;
+  inset:3.2%!important;
+  border:1px solid rgba(107,62,24,.7)!important;
+  border-radius:17px!important;
+  background:
+    repeating-linear-gradient(2deg,rgba(105,58,18,.07) 0 1px,transparent 1px 5px),
+    repeating-linear-gradient(91deg,rgba(255,239,190,.09) 0 2px,transparent 2px 19px),
+    radial-gradient(ellipse at 35% 24%,rgba(255,235,183,.48),transparent 53%),
+    linear-gradient(115deg,#e9b963 0%,#c8873c 24%,#f0bd68 52%,#bd7934 78%,#e6ae59 100%)!important;
+  box-shadow:inset 0 4px 12px rgba(255,242,201,.32),inset 0 -10px 20px rgba(83,43,12,.2)!important;
+  z-index:1!important;
+  pointer-events:none!important;
+}
+#game .board>svg:first-child{
+  position:absolute!important;
+  inset:18.2%!important;
+  width:63.6%!important;
+  height:63.6%!important;
+  z-index:2!important;
+  overflow:visible!important;
+}
+#game .board>svg:first-child line{
+  stroke:#70421f!important;
+  stroke-width:2.8!important;
+  stroke-linecap:round!important;
+  filter:drop-shadow(0 1px 0 rgba(255,230,175,.55))!important;
+}
+#game .grid{
+  position:absolute!important;
+  inset:2.5%!important;
+  z-index:3!important;
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  grid-template-rows:repeat(3,minmax(0,1fr))!important;
+  background:transparent!important;
+}
+#game .hole{
+  min-width:0!important;
+  min-height:0!important;
+  padding:0!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+#game .pit{
+  position:relative!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:76%!important;
+  aspect-ratio:1!important;
+  border-radius:50%!important;
+  border:4px solid #74502b!important;
+  background:
+    radial-gradient(circle at 50% 40%,#03251e 0 57%,#064032 72%,#0a6248 83%,#05251d 100%)!important;
+  box-shadow:
+    0 2px 0 rgba(255,231,183,.55),
+    0 5px 8px rgba(62,34,9,.42),
+    inset 0 5px 10px rgba(0,0,0,.72),
+    inset 0 -2px 4px rgba(255,229,170,.2)!important;
+  transition:box-shadow .2s ease,transform .2s ease!important;
+}
+#game .stone{
+  width:80%!important;
+  aspect-ratio:1!important;
+  border-radius:50%!important;
+  border:2px solid rgba(76,56,30,.75)!important;
+  position:relative!important;
+  overflow:hidden!important;
+  transform:translateZ(0);
+}
+#game .stone.w{
+  background:
+    radial-gradient(ellipse at 29% 17%,rgba(255,255,255,.98) 0 5%,transparent 23%),
+    radial-gradient(circle at 34% 27%,#fffefa 0%,#fff5df 32%,#e8d5b0 66%,#b99a68 88%,#80613b 100%)!important;
+  box-shadow:
+    0 9px 13px rgba(48,29,8,.48),
+    inset -8px -10px 14px rgba(95,65,27,.32),
+    inset 6px 7px 12px rgba(255,255,255,.96),
+    inset 0 0 3px rgba(255,255,255,.9)!important;
+}
+#game .stone.b{
+  background:
+    radial-gradient(ellipse at 29% 17%,rgba(255,255,255,.88) 0 4%,transparent 22%),
+    radial-gradient(circle at 34% 27%,#69727b 0%,#303c48 34%,#151d29 68%,#05080e 100%)!important;
+  box-shadow:
+    0 10px 15px rgba(5,7,12,.62),
+    inset -8px -10px 15px rgba(0,0,0,.72),
+    inset 6px 7px 12px rgba(255,255,255,.36),
+    inset 0 0 3px rgba(255,255,255,.45)!important;
+}
+#game .stone:before{
+  width:47%!important;height:23%!important;top:9%!important;left:13%!important;
+  border-radius:50%!important;transform:rotate(-34deg)!important;
+  background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(255,255,255,.34) 52%,transparent)!important;
+  filter:blur(1px)!important;opacity:.92!important;
+}
+#game .stone:after{
+  width:12%!important;height:7%!important;top:14%!important;left:25%!important;
+  border-radius:50%!important;background:rgba(255,255,255,.96)!important;
+  filter:blur(.6px)!important;box-shadow:0 0 8px rgba(255,255,255,.65)!important;
+}
+/* Empty wells carry the emerald rim light seen in the reference. */
+#game .hole:has(.pit:not(:has(.stone))) .pit{
+  border-color:#087d5e!important;
+  box-shadow:
+    0 0 0 2px rgba(22,213,153,.52),
+    0 0 12px 3px rgba(0,235,164,.65),
+    0 0 25px 6px rgba(0,190,133,.34),
+    inset 0 0 10px rgba(0,0,0,.78)!important;
+}
+#game .hole.sel .pit{
+  transform:scale(1.035)!important;
+  box-shadow:inset 0 5px 10px rgba(0,0,0,.72)!important;
+}
+#game .hole.sel .stone{
+  z-index:2!important;
+  outline:2px solid rgba(255,235,177,.98)!important;
+  box-shadow:
+    0 0 0 4px rgba(255,202,91,.78),
+    0 0 17px 7px rgba(255,190,62,.86),
+    0 0 30px 12px rgba(255,176,45,.42),
+    0 12px 18px rgba(48,29,4,.5),
+    inset -8px -10px 14px rgba(0,0,0,.3),
+    inset 7px 8px 12px rgba(255,255,255,.58)!important;
+  animation:hwylahMovingStoneHalo 1.25s ease-in-out infinite!important;
+}
+#game .hole.dest .pit{
+  border-color:#16b987!important;
+  box-shadow:0 0 0 2px rgba(75,226,171,.8),0 0 18px rgba(65,220,165,.62),inset 0 5px 10px rgba(0,0,0,.72)!important;
+}
+#game .hole.win .stone{
+  outline:2px solid rgba(255,222,139,.96)!important;
+  box-shadow:0 0 0 4px rgba(255,197,75,.72),0 0 22px 9px rgba(255,190,55,.88),0 10px 16px rgba(35,20,4,.48),inset -7px -9px 13px rgba(0,0,0,.25),inset 6px 7px 11px rgba(255,255,255,.5)!important;
+}
+@media(max-width:480px){
+  #game .board{width:min(96vw,560px)!important;border-width:9px!important;border-radius:27px!important}
+  #game .pit{border-width:3px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #game .hole.sel .stone{animation:none!important;filter:brightness(1.16)}
+}
+</style>
