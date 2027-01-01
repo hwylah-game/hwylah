@@ -54,6 +54,38 @@ input::placeholder{color:rgba(255,240,214,.55)}input:focus{border-color:#f2c14e}
 </style><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="حويلة">
 <meta name="theme-color" content="#c99a55">
+<style id="hwylah-match-arena-v2">
+/* Match arena redesign — visual layer only */
+#game{position:relative;isolation:isolate;max-width:600px;margin:0 auto;padding:18px 12px 22px;border:1px solid rgba(244,211,145,.26);border-radius:30px;background:linear-gradient(155deg,rgba(5,42,34,.97),rgba(8,29,25,.98));box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 22px 50px rgba(0,0,0,.32)}
+#game:before{content:"مجلس الحويلة";display:block;text-align:center;margin:0 auto 17px;color:#f4d79d;font-size:.78rem;font-weight:900;letter-spacing:3px}
+#game:after{content:"";position:absolute;top:43px;left:calc(50% - 38px);width:76px;height:2px;background:linear-gradient(90deg,transparent,#d9ad60,transparent)}
+#game .score{gap:10px;margin:0 0 13px}
+#game .card{position:relative;min-height:76px;padding:12px 11px;border-radius:18px;gap:9px;background:linear-gradient(145deg,#1b5143,#0b3028);border:1px solid rgba(230,190,112,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 9px 18px rgba(0,0,0,.22);overflow:hidden}
+#game .card:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,transparent,#dcb66f,transparent);opacity:.8}
+#game .card.turn{border-color:#6be0b1;background:linear-gradient(145deg,#176b50,#0b3d30);box-shadow:0 0 0 2px rgba(82,221,169,.22),0 10px 24px rgba(0,0,0,.28)}
+#game .card .dot{width:30px;height:30px;flex:0 0 30px;box-shadow:0 4px 9px rgba(0,0,0,.45),inset -4px -5px 8px rgba(0,0,0,.22),inset 4px 5px 8px rgba(255,255,255,.38)}
+#game .card .nm{font-size:.9rem;color:#fff4dc}
+#game .card .sc{font-size:1.65rem;color:#f7d99c}
+#game #status{margin:8px auto 14px;padding:10px 14px;min-height:44px;border-radius:14px;background:rgba(255,255,255,.055);border:1px solid rgba(235,202,143,.17);color:#ffe7b7;font-size:1.05rem;text-shadow:none}
+#game .board{position:relative;isolation:isolate;width:min(88vw,480px);margin:0 auto 16px;padding:0;border:9px solid #76502a;border-radius:28px;background:linear-gradient(145deg,#e1bd80 0%,#b98449 45%,#895b30 100%);box-shadow:inset 0 2px 0 rgba(255,245,220,.85),inset 0 -8px 14px rgba(60,34,10,.32),0 0 0 2px rgba(244,214,159,.34),0 18px 35px rgba(0,0,0,.42)}
+#game .board:before{content:"";position:absolute;inset:5px;border:1px solid rgba(255,245,215,.55);border-radius:18px;pointer-events:none;z-index:4}
+#game .board:after{content:"";position:absolute;inset:0;border-radius:18px;background:radial-gradient(ellipse at center,transparent 50%,rgba(55,31,9,.2));pointer-events:none;z-index:2}
+#game .board svg{z-index:1;inset:10%;width:80%;height:80%}
+#game .board line{stroke:rgba(64,39,15,.78);stroke-width:3.2;stroke-linecap:round}
+#game .grid{z-index:3;inset:0}
+#game .pit{width:69%;background:radial-gradient(circle at 48% 34%,#1d1208 0 38%,#4c3015 62%,#80572d 78%,rgba(128,87,45,0) 87%);border:1px solid rgba(255,224,171,.28);box-shadow:inset 0 12px 18px rgba(12,7,2,.9),inset 0 -4px 7px rgba(255,222,164,.24),0 2px 0 rgba(255,244,217,.24)}
+#game .stone{width:76%;border:1px solid rgba(255,255,255,.24);transition:transform .2s ease,filter .2s ease}
+#game .stone.w{background:radial-gradient(circle at 30% 22%,#fff 0%,#f6e8c8 43%,#c9a96f 78%,#967342 100%);box-shadow:0 9px 14px rgba(34,20,5,.48),inset -5px -7px 9px rgba(82,54,18,.22),inset 5px 6px 9px rgba(255,255,255,.82)}
+#game .stone.b{background:radial-gradient(circle at 30% 22%,#aab9b5 0%,#536b68 35%,#263c39 72%,#0a1917 100%);box-shadow:0 9px 14px rgba(20,14,5,.58),inset -5px -7px 10px rgba(0,0,0,.5),inset 5px 6px 9px rgba(255,255,255,.28)}
+#game .hole.sel .pit{transform:scale(1.1);box-shadow:0 0 0 4px #ffe09a,0 0 22px rgba(255,218,135,.78),inset 0 12px 18px rgba(12,7,2,.9)}
+#game .hole.dest .pit{transform:scale(1.07);box-shadow:0 0 0 4px #53e0a8,0 0 22px rgba(65,222,166,.65),inset 0 12px 18px rgba(12,7,2,.9)}
+#game .controls{gap:8px;margin-top:14px}
+#game .controls button{min-height:46px;padding:10px 15px;border-radius:14px;background:linear-gradient(145deg,#174d40,#0c3028);border:1px solid rgba(234,198,131,.28);color:#fff3dc;font-size:.88rem}
+#game .controls #again{background:linear-gradient(145deg,#ffe4a4,#d9a54b);color:#35230c;border:0}
+#game .opts{background:rgba(255,255,255,.055);border:1px solid rgba(234,198,131,.22);border-radius:18px}
+@media(max-width:480px){#game{padding:14px 8px 16px;border-radius:23px}#game .score{gap:7px}#game .card{min-height:66px;padding:9px 8px;gap:6px}#game .card .nm{font-size:.8rem}#game .card .sc{font-size:1.4rem}#game .board{width:min(88vw,440px);border-width:7px;border-radius:23px}#game .controls button{flex:1 1 calc(50% - 8px);padding:9px 7px;font-size:.82rem}}
+@media(prefers-reduced-motion:reduce){#game *{transition:none!important;animation:none!important}}
+</style>
 </head><body><main class="wrap">
 <section id="menu"><h1>حويلة</h1>
 <input id="name" maxlength="20" placeholder="لاعب" autocomplete="name" aria-label="اسمك">
@@ -325,78 +357,7 @@ $('install').onclick=async()=>{if(installPrompt){installPrompt.prompt();await in
  else alert('من قائمة المتصفح: «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»')};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script>     <script> window.addEventListener('load',()=>{ const st=document.createElement('style');st.textContent=".hole{touch-action:none}.card.turn{animation:turnPulse 1.6s ease-in-out infinite}@keyframes turnPulse{0%,100%{box-shadow:0 0 0 2px rgba(46,230,168,.35),0 12px 26px rgba(50,32,5,.32)}50%{box-shadow:0 0 0 4px rgba(46,230,168,.55),0 0 26px rgba(46,230,168,.35),0 12px 26px rgba(50,32,5,.32)}}.dragGhost{position:fixed;z-index:60;pointer-events:none;border-radius:50%;transform:translate(-50%,-60%) scale(1.14);filter:drop-shadow(0 16px 18px rgba(40,24,2,.5));transition:none}.hole.over .pit{box-shadow:0 0 0 5px #f2c14e,0 0 24px rgba(242,193,78,.75),inset 0 10px 18px rgba(30,18,2,.75)!important}.stone.pop{animation:pop .38s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{0%{transform:scale(.55)}60%{transform:scale(1.16)}100%{transform:scale(1)}}#winSvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}#winSvg line{stroke:#f2c14e;stroke-width:2.6;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(242,193,78,.9));stroke-dasharray:160;stroke-dashoffset:160;animation:drawLine .7s ease forwards}@keyframes drawLine{to{stroke-dashoffset:0}}@media(prefers-reduced-motion:reduce){.card.turn,.stone.pop,#winSvg line{animation:none!important}#winSvg line{stroke-dashoffset:0}}";document.head.appendChild(st); const boardEl=document.querySelector('.board'),grid=document.getElementById('grid'); const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.id='winSvg';svg.setAttribute('viewBox','0 0 100 100');svg.setAttribute('preserveAspectRatio','none');boardEl.appendChild(svg); let drag=null,lastBoard='',lastWinner=null; const holes=()=>[...grid.children]; function holeIndex(h){const ord=myColor==='W'?[0,1,2,3,4,5,6,7,8]:[8,7,6,5,4,3,2,1,0];return ord[holes().indexOf(h)]} function center(i){const h=holes()[(myColor==='W'?[0,1,2,3,4,5,6,7,8]:[8,7,6,5,4,3,2,1,0]).indexOf(i)],b=boardEl.getBoundingClientRect(),r=h.getBoundingClientRect();return[(r.left+r.width/2-b.left)/b.width*100,(r.top+r.height/2-b.top)/b.height*100]} setInterval(()=>{  const key=board?board.map(x=>x||'.').join(''):'';  if(key&&lastBoard&&key!==lastBoard&&!drag){const idx=[...key].findIndex((v,i)=>v!==lastBoard[i]&&v!=='.');if(idx>=0){const h=holes()[(myColor==='W'?[0,1,2,3,4,5,6,7,8]:[8,7,6,5,4,3,2,1,0]).indexOf(idx)],s=h&&h.querySelector('.stone');if(s)s.classList.add('pop')}}  if(key)lastBoard=key;  if(winner&&winLine&&lastWinner!==winner+winLine.join(',')){   lastWinner=winner+winLine.join(',');   const a=center(winLine[0]),b=center(winLine[2]);   svg.innerHTML='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'"/>';   if(navigator.vibrate)navigator.vibrate([30,40,60]);  }  if(!winner){lastWinner=null;if(svg.innerHTML)svg.innerHTML=''} },250); document.addEventListener('pointerdown',e=>{  const h=e.target.closest&&e.target.closest('.hole');if(!h)return;  const i=holeIndex(h);  if(!canTouch()||board[i]!==turn)return;  e.stopPropagation();e.preventDefault();  sel=i;render();  const stone=holes()[(myColor==='W'?[0,1,2,3,4,5,6,7,8]:[8,7,6,5,4,3,2,1,0]).indexOf(i)].querySelector('.stone');if(!stone)return;  const r=stone.getBoundingClientRect(),ghost=stone.cloneNode(true);  ghost.className+=' dragGhost';ghost.style.width=r.width+'px';ghost.style.height=r.height+'px';ghost.style.left=e.clientX+'px';ghost.style.top=e.clientY+'px';  document.body.appendChild(ghost);stone.style.opacity='.3';  drag={from:i,ghost,stone,moved:false};  if(navigator.vibrate)navigator.vibrate(8); },true); document.addEventListener('pointermove',e=>{  if(!drag)return;e.stopPropagation();e.preventDefault();drag.moved=true;  drag.ghost.style.left=e.clientX+'px';drag.ghost.style.top=e.clientY+'px';  holes().forEach(h=>h.classList.remove('over'));  const el=document.elementFromPoint(e.clientX,e.clientY),h=el&&el.closest&&el.closest('.hole');  if(h&&!board[holeIndex(h)])h.classList.add('over'); },true); document.addEventListener('pointerup',e=>{  if(!drag)return;e.stopPropagation();e.preventDefault();  const from=drag.from;drag.ghost.remove();drag=null;  holes().forEach(h=>h.classList.remove('over'));  const el=document.elementFromPoint(e.clientX,e.clientY),h=el&&el.closest&&el.closest('.hole');  const to=h?holeIndex(h):null;  if(to!==null&&to!==from&&!board[to]){sel=from;tap(to);if(navigator.vibrate)navigator.vibrate(15)}  else{sel=from;render()} },true); document.addEventListener('pointercancel',()=>{if(drag){drag.ghost.remove();drag=null;render()}},true); }); </script> <script> (function(){ let drag=null,suppress=0; const grid=()=>document.getElementById('grid'); const holes=()=>[...grid().children]; const ord=()=>myColor==='W'?[0,1,2,3,4,5,6,7,8]:[8,7,6,5,4,3,2,1,0]; const idx=h=>ord()[holes().indexOf(h)]; window.addEventListener('pointerdown',e=>{  const h=e.target.closest&&e.target.closest('.hole');if(!h)return;  e.stopPropagation();  const i=idx(h);  if(!canTouch())return;  if(board[i]===turn){   e.preventDefault();sel=i;render();   const stone=holes()[ord().indexOf(i)].querySelector('.stone');   let ghost=null;   if(stone){const r=stone.getBoundingClientRect();ghost=stone.cloneNode(true);ghost.className+=' dragGhost';ghost.style.cssText='position:fixed;z-index:99;pointer-events:none;width:'+r.width+'px;height:'+r.height+'px;left:'+e.clientX+'px;top:'+e.clientY+'px;transform:translate(-50%,-60%) scale(1.14)';document.body.appendChild(ghost);stone.style.opacity='.3'}   drag={from:i,ghost};   if(navigator.vibrate)navigator.vibrate(8);  }else if(sel!==null&&!board[i]){e.preventDefault();tap(i);suppress=Date.now()+700} },true); window.addEventListener('pointermove',e=>{  if(!drag)return;e.stopPropagation();e.preventDefault();  if(drag.ghost){drag.ghost.style.left=e.clientX+'px';drag.ghost.style.top=e.clientY+'px'}  holes().forEach(h=>h.classList.remove('over'));  const el=document.elementFromPoint(e.clientX,e.clientY),h=el&&el.closest&&el.closest('.hole');  if(h&&!board[idx(h)])h.classList.add('over'); },true); window.addEventListener('pointerup',e=>{  if(!drag)return;e.stopPropagation();e.preventDefault();suppress=Date.now()+700;  const from=drag.from;if(drag.ghost)drag.ghost.remove();drag=null;  holes().forEach(h=>h.classList.remove('over'));  const el=document.elementFromPoint(e.clientX,e.clientY),h=el&&el.closest&&el.closest('.hole');  const to=h?idx(h):null;  if(to!==null&&to!==from&&!board[to]){sel=from;tap(to);if(navigator.vibrate)navigator.vibrate(15)}  else{sel=from;render()} },true); window.addEventListener('pointercancel',()=>{if(drag){if(drag.ghost)drag.ghost.remove();drag=null;render()}},true); window.addEventListener('click',e=>{if(Date.now()<suppress&&e.target.closest&&e.target.closest('.hole')){e.stopPropagation();e.preventDefault()}},true); })(); </script> </body>
-<style id="hwylah-match-arena">
-/* Match screen refinement — presentation only; game logic is untouched */
-#game{position:relative;isolation:isolate;padding-top:8px}
-#game:before{
- content:"ساحة المباراة";display:block;text-align:center;margin:0 auto 13px;
- color:#f0d49a;font-size:.78rem;font-weight:900;letter-spacing:3px;
-}
-.score{align-items:stretch;gap:11px;margin-bottom:12px}
-.card{
- position:relative;min-height:72px;padding:12px 13px;gap:9px;
- border-radius:17px;overflow:hidden;
- background:linear-gradient(145deg,rgba(24,75,61,.98),rgba(5,35,29,.98));
- border:1px solid rgba(232,189,104,.32);
- box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 10px 22px rgba(0,0,0,.24);
-}
-.card:after{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,transparent,#e8bd68,transparent);opacity:.6}
-.card.turn{
- border-color:#5ce0ae;
- background:linear-gradient(145deg,rgba(24,105,78,.98),rgba(5,48,37,.98));
- box-shadow:0 0 0 2px rgba(74,220,166,.18),0 12px 26px rgba(0,0,0,.27),inset 0 1px 0 rgba(255,255,255,.12);
-}
-.card .dot{width:27px!important;height:27px!important;box-shadow:0 3px 8px rgba(0,0,0,.38),inset -3px -4px 7px rgba(0,0,0,.2),inset 3px 4px 7px rgba(255,255,255,.42)}
-.card .nm{font-size:.94rem;color:#f8efd9}
-.card .sc{font-size:1.65rem;color:#ffe2a0;text-shadow:0 2px 8px rgba(0,0,0,.3)}
-#status{min-height:42px;margin:9px auto 14px;padding:8px 22px;font-size:1.02rem;letter-spacing:.1px}
-.board{
- position:relative;isolation:isolate;overflow:hidden;
- width:min(94vw,530px);margin:0 auto 14px;padding:0;
- border:5px solid #815628;border-radius:27px;
- background:
-  linear-gradient(135deg,rgba(255,235,190,.28),transparent 34%),
-  repeating-linear-gradient(8deg,rgba(83,48,17,.07) 0 2px,rgba(255,228,177,.04) 2px 5px),
-  linear-gradient(145deg,#d0a363 0%,#b98445 48%,#93632e 100%);
- box-shadow:
-  inset 0 2px 0 rgba(255,246,220,.65),
-  inset 0 -5px 0 rgba(70,40,12,.26),
-  0 0 0 2px rgba(244,213,158,.32),
-  0 18px 38px rgba(0,0,0,.38);
-}
-.board:before{content:"";position:absolute;inset:7px;border:1px solid rgba(255,239,203,.38);border-radius:19px;pointer-events:none;z-index:2}
-.board:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 48%,rgba(63,36,10,.14) 100%);pointer-events:none;z-index:1}
-.board svg{z-index:0;inset:9%;width:82%;height:82%}
-.board line{stroke:rgba(62,38,15,.72);stroke-width:3.1;stroke-linecap:round}
-.grid{z-index:3;inset:0}
-.pit{
- width:68%;border:1px solid rgba(255,223,165,.24);
- background:radial-gradient(circle at 48% 35%,#271909 0 42%,#493016 61%,#79502a 78%,rgba(121,80,42,0) 85%);
- box-shadow:inset 0 13px 20px rgba(16,8,1,.88),inset 0 -4px 8px rgba(255,225,173,.25),0 2px 0 rgba(255,245,220,.2);
-}
-.stone{width:78%;border:1px solid rgba(255,255,255,.18)}
-.stone.w{background:radial-gradient(circle at 30% 23%,#fffef8 0%,#f4e8cc 43%,#d0b17a 78%,#a98750 100%);box-shadow:0 9px 14px rgba(39,22,4,.48),inset -5px -7px 10px rgba(86,59,22,.2),inset 5px 6px 9px rgba(255,255,255,.72)}
-.stone.b{background:radial-gradient(circle at 30% 23%,#b6c2c1 0%,#596b6b 38%,#263b3a 72%,#0b1918 100%);box-shadow:0 9px 14px rgba(23,15,5,.55),inset -5px -7px 10px rgba(0,0,0,.45),inset 5px 6px 9px rgba(255,255,255,.26)}
-.hole.sel .pit{transform:scale(1.08);box-shadow:0 0 0 4px #ffe2a0,0 0 25px rgba(255,220,143,.72),inset 0 13px 20px rgba(16,8,1,.88)}
-.hole.dest .pit{transform:scale(1.05);box-shadow:0 0 0 4px #4ed9a4,0 0 22px rgba(54,220,164,.52),inset 0 13px 20px rgba(16,8,1,.88)}
-.controls{gap:9px;margin:15px auto 0}
-.controls button{min-height:47px;padding:11px 16px;font-size:.91rem}
-.controls #again{background:linear-gradient(135deg,#ffe5a7,#dba747);color:#35240b}
-.opts{margin-top:14px}
-@media(max-width:480px){
- #game{padding-top:3px}
- .score{gap:8px}
- .card{min-height:64px;padding:9px 10px;gap:7px}
- .card .nm{font-size:.85rem}
- .card .sc{font-size:1.45rem}
- #status{margin-bottom:11px}
- .board{width:min(94vw,500px);border-width:4px;border-radius:23px}
- .board:before{inset:6px;border-radius:16px}
- .pit{width:70%}
- .controls button{flex:1 1 calc(50% - 9px);padding:10px 8px}
-}
-@media(prefers-reduced-motion:reduce){#game:before{animation:none}}
-</style>
+
 
 </html>
 
