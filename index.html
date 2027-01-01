@@ -57,15 +57,15 @@ input::placeholder{color:rgba(255,240,214,.55)}input:focus{border-color:#f2c14e}
 <style id="hwylah-match-arena-v2">
 /* Match arena redesign — visual layer only */
 #game{position:relative;isolation:isolate;max-width:600px;margin:0 auto;padding:18px 12px 22px;border:1px solid rgba(244,211,145,.26);border-radius:30px;background:linear-gradient(155deg,rgba(5,42,34,.97),rgba(8,29,25,.98));box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 22px 50px rgba(0,0,0,.32)}
-#game:before{content:"مجلس الحويلة";display:block;text-align:center;margin:0 auto 17px;color:#f4d79d;font-size:.78rem;font-weight:900;letter-spacing:0}
+#game:before{content:"مجلس الحويلة";display:block;text-align:center;margin:0 auto 17px;color:#f4d79d;font-size:.78rem;font-weight:900;letter-spacing:normal!important;word-spacing:normal!important}
 #game:after{content:"";position:absolute;top:43px;left:calc(50% - 38px);width:76px;height:2px;background:linear-gradient(90deg,transparent,#d9ad60,transparent)}
 #game .score{gap:10px;margin:0 0 13px}
-#game .card{position:relative;min-height:76px;padding:12px 11px;border-radius:18px;gap:9px;background:linear-gradient(145deg,#1b5143,#0b3028);border:1px solid rgba(230,190,112,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 9px 18px rgba(0,0,0,.22);overflow:hidden}
+#game .card{position:relative;min-height:62px;padding:8px 9px;border-radius:16px;gap:7px;background:linear-gradient(145deg,#1b5143,#0b3028);border:1px solid rgba(230,190,112,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 9px 18px rgba(0,0,0,.22);overflow:hidden}
 #game .card:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,transparent,#dcb66f,transparent);opacity:.8}
 #game .card.turn{border-color:#6be0b1;background:linear-gradient(145deg,#176b50,#0b3d30);box-shadow:0 0 0 2px rgba(82,221,169,.22),0 10px 24px rgba(0,0,0,.28)}
-#game .card .dot{width:30px;height:30px;flex:0 0 30px;box-shadow:0 4px 9px rgba(0,0,0,.45),inset -4px -5px 8px rgba(0,0,0,.22),inset 4px 5px 8px rgba(255,255,255,.38)}
+#game .card .dot{width:26px;height:26px;flex:0 0 26px;box-shadow:0 4px 9px rgba(0,0,0,.45),inset -4px -5px 8px rgba(0,0,0,.22),inset 4px 5px 8px rgba(255,255,255,.38)}
 #game .card .nm{font-size:.9rem;color:#fff4dc}
-#game .card .sc{font-size:1.65rem;color:#f7d99c}
+#game .card .sc{font-size:1.4rem;color:#f7d99c}
 #game #status{margin:8px auto 14px;padding:10px 14px;min-height:44px;border-radius:14px;background:rgba(255,255,255,.055);border:1px solid rgba(235,202,143,.17);color:#ffe7b7;font-size:1.05rem;text-shadow:none}
 #game .board{position:relative;isolation:isolate;width:min(88vw,480px);margin:0 auto 16px;padding:0;border:9px solid #76502a;border-radius:28px;background:linear-gradient(145deg,#e1bd80 0%,#b98449 45%,#895b30 100%);box-shadow:inset 0 2px 0 rgba(255,245,220,.85),inset 0 -8px 14px rgba(60,34,10,.32),0 0 0 2px rgba(244,214,159,.34),0 18px 35px rgba(0,0,0,.42)}
 #game .board:before{content:"";position:absolute;inset:5px;border:1px solid rgba(255,245,215,.55);border-radius:18px;pointer-events:none;z-index:4}
@@ -83,7 +83,7 @@ input::placeholder{color:rgba(255,240,214,.55)}input:focus{border-color:#f2c14e}
 #game .controls button{min-height:46px;padding:10px 15px;border-radius:14px;background:linear-gradient(145deg,#174d40,#0c3028);border:1px solid rgba(234,198,131,.28);color:#fff3dc;font-size:.88rem}
 #game .controls #again{background:linear-gradient(145deg,#ffe4a4,#d9a54b);color:#35230c;border:0}
 #game .opts{background:rgba(255,255,255,.055);border:1px solid rgba(234,198,131,.22);border-radius:18px}
-@media(max-width:480px){#game{padding:14px 8px 16px;border-radius:23px}#game .score{gap:7px}#game .card{min-height:66px;padding:9px 8px;gap:6px}#game .card .nm{font-size:.8rem}#game .card .sc{font-size:1.4rem}#game .board{width:min(88vw,440px);border-width:7px;border-radius:23px}#game .controls button{flex:1 1 calc(50% - 8px);padding:9px 7px;font-size:.82rem}}
+@media(max-width:480px){#game{padding:14px 8px 16px;border-radius:23px}#game .score{gap:7px}#game .card{min-height:54px;padding:7px 7px;gap:5px}#game .card .nm{font-size:.78rem}#game .card .sc{font-size:1.25rem}#game .board{width:min(88vw,440px);border-width:7px;border-radius:23px}#game .controls button{flex:1 1 calc(50% - 8px);padding:9px 7px;font-size:.82rem}}
 @media(prefers-reduced-motion:reduce){#game *{transition:none!important;animation:none!important}}
 </style>
 </head><body><main class="wrap">
