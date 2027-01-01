@@ -790,3 +790,62 @@ body:has(#game:not([hidden])) .wrap{max-width:680px}
  #game .board{width:min(96vw,560px)}
 }
 </style>
+
+
+<style id="hwylah-realistic-stones">
+/* Polished, dimensional game pieces */
+#game .stone{
+ position:relative;
+ overflow:hidden;
+ border-radius:50%;
+ transform:translateZ(0);
+ filter:saturate(1.04);
+}
+#game .stone::before{
+ content:"";
+ position:absolute;
+ width:48%;
+ height:25%;
+ top:10%;
+ left:13%;
+ border-radius:50%;
+ transform:rotate(-34deg);
+ background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.18) 68%,transparent);
+ filter:blur(1px);
+ opacity:.9;
+ pointer-events:none;
+}
+#game .stone::after{
+ content:"";
+ position:absolute;
+ width:13%;
+ height:8%;
+ top:15%;
+ left:25%;
+ border-radius:50%;
+ background:rgba(255,255,255,.9);
+ filter:blur(.6px);
+ box-shadow:0 0 7px rgba(255,255,255,.55);
+ pointer-events:none;
+}
+#game .stone.w{
+ background:
+ radial-gradient(ellipse at 28% 18%,rgba(255,255,255,.98) 0 5%,transparent 25%),
+ radial-gradient(circle at 34% 28%,#fffef9 0%,#f8edcf 34%,#dfc48e 68%,#927044 100%);
+ box-shadow:
+  0 10px 15px rgba(26,15,4,.52),
+  inset -7px -9px 13px rgba(87,58,22,.34),
+  inset 5px 6px 10px rgba(255,255,255,.9),
+  inset 0 0 2px rgba(255,255,255,.9);
+}
+#game .stone.b{
+ background:
+ radial-gradient(ellipse at 28% 18%,rgba(255,255,255,.72) 0 4%,transparent 24%),
+ radial-gradient(circle at 34% 28%,#899b96 0%,#405b55 36%,#1b332e 70%,#071713 100%);
+ box-shadow:
+  0 10px 15px rgba(12,8,3,.62),
+  inset -7px -9px 14px rgba(0,0,0,.58),
+  inset 5px 6px 10px rgba(255,255,255,.36),
+  inset 0 0 2px rgba(255,255,255,.42);
+}
+</style>
