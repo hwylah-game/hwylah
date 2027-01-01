@@ -218,10 +218,8 @@ function maybeAI(){
 function card(el,c){el.className='card'+(!over&&turn===c?' turn':'');el.innerHTML='<span class="dot '+(c==='W'?'w':'b')+'" style="width:24px;height:24px;flex:none"></span><span class="nm"></span><span class="sc">'+scores[c]+'</span>';el.querySelector('.nm').textContent=names[c]}
 function render(){
  const top=other(myColor);card($('cardTop'),top);card($('cardBot'),myColor);
- let st;
+ let st='';
  if(over)st=winner?(mode==='local'?'فاز '+names[winner]+' 🎉':winner===myColor?'فزت 🎉':'خسرت'): 'تعادل';
- else if(mode==='local')st='دور '+names[turn];
- else st=turn===myColor?'دورك':'دور '+names[turn];
  $('status').textContent=st;$('again').hidden=!over;
  const order=myColor==='W'?[0,1,2,3,4,5,6,7,8]:[8,7,6,5,4,3,2,1,0];
  const g=$('grid');g.innerHTML='';
@@ -680,4 +678,30 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--lux-gold);outli
  .card{padding:10px 11px;font-size:.96rem}
 }
 @media(prefers-reduced-motion:reduce){#menu>* ,.board{animation:none!important}}
+</style>
+
+<style id="hwylah-match-final-tweaks">
+/* Final match polish: connected Arabic subtitle, larger board, subtle active-player cue */
+#menu h1:after{
+ letter-spacing:normal!important;
+ word-spacing:normal!important;
+}
+body:has(#game:not([hidden])) .wrap{max-width:680px}
+#game{max-width:660px}
+#game .board{width:min(96vw,600px)}
+#game .card.turn{
+ animation:none!important;
+ border-color:rgba(105,231,185,.58);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 15px rgba(73,220,166,.13),0 10px 24px rgba(0,0,0,.24);
+}
+#game .card.turn .nm{
+ color:#fff8df;
+ text-shadow:0 0 7px rgba(135,255,207,.55),0 0 15px rgba(91,231,179,.28);
+}
+#game #status:empty{display:none}
+@media(max-width:480px){
+ body:has(#game:not([hidden])) .wrap{max-width:100%}
+ #game{max-width:100%}
+ #game .board{width:min(96vw,560px)}
+}
 </style>
