@@ -1339,3 +1339,111 @@ body:has(#game:not([hidden])) .wrap{max-width:680px}
   #game .hole.sel .stone{animation:none!important;filter:brightness(1.16)}
 }
 </style>
+
+
+<style id="hwylah-reference-options-v1">
+/* Match the reference's deep-emerald settings panel and clearly selected choices. */
+#game #aiOpts{
+  position:relative!important;
+  overflow:hidden!important;
+  margin:18px auto 0!important;
+  padding:22px 18px 20px!important;
+  border:1.5px solid rgba(218,174,91,.88)!important;
+  border-radius:25px!important;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(19,137,98,.22),transparent 62%),
+    linear-gradient(155deg,rgba(3,55,42,.97),rgba(1,35,29,.98) 58%,rgba(2,47,36,.98))!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,235,184,.28),
+    inset 0 0 0 4px rgba(210,164,79,.08),
+    inset 0 -16px 30px rgba(0,0,0,.2),
+    0 14px 30px rgba(0,0,0,.28)!important;
+  backdrop-filter:blur(12px)!important;
+}
+#game #aiOpts:before{
+  content:""!important;
+  position:absolute!important;
+  inset:5px!important;
+  border:1px solid rgba(218,174,91,.28)!important;
+  border-radius:19px!important;
+  pointer-events:none!important;
+}
+#game #aiOpts .lbl{
+  position:relative!important;
+  margin:3px 3px 13px!important;
+  color:#f4d58d!important;
+  font-size:1.18rem!important;
+  font-weight:900!important;
+  text-align:right!important;
+  text-shadow:0 2px 8px rgba(0,0,0,.42)!important;
+}
+#game #aiOpts .seg{
+  position:relative!important;
+  display:flex!important;
+  gap:12px!important;
+  width:100%!important;
+}
+#game #aiOpts .seg button{
+  min-width:0!important;
+  min-height:62px!important;
+  flex:1 1 0!important;
+  padding:12px 8px!important;
+  border:1.5px solid rgba(205,174,119,.42)!important;
+  border-radius:19px!important;
+  color:#f5f0e5!important;
+  background:linear-gradient(155deg,rgba(5,28,25,.96),rgba(3,43,34,.92))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 5px 12px rgba(0,0,0,.16)!important;
+  font-weight:900!important;
+  font-size:clamp(1rem,4vw,1.3rem)!important;
+  transition:background .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease!important;
+}
+#game #aiOpts .seg button.on{
+  color:#fffdf2!important;
+  border:2px solid #27d69b!important;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(135,255,211,.34),transparent 58%),
+    linear-gradient(155deg,#19bd88 0%,#07966d 52%,#056d51 100%)!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.48),
+    inset 0 -5px 12px rgba(0,65,45,.22),
+    0 0 0 2px rgba(30,207,145,.18),
+    0 0 19px rgba(25,221,153,.42),
+    0 8px 18px rgba(0,0,0,.25)!important;
+  text-shadow:0 1px 2px rgba(0,55,37,.5)!important;
+}
+#game #color button{
+  min-height:68px!important;
+  border-radius:21px!important;
+  font-size:clamp(1rem,4vw,1.25rem)!important;
+}
+#game #color button[data-c="W"]{
+  background:linear-gradient(150deg,rgba(10,42,34,.98),rgba(3,30,26,.98))!important;
+}
+#game #color button[data-c="B"]{
+  background:linear-gradient(150deg,rgba(8,35,32,.98),rgba(2,24,23,.98))!important;
+}
+#game #color button.on{
+  border:2px solid #f0ca79!important;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(157,255,213,.3),transparent 60%),
+    linear-gradient(155deg,#12b982 0%,#078d68 56%,#056348 100%)!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.48),
+    0 0 0 2px rgba(240,202,121,.2),
+    0 0 20px rgba(23,215,151,.4),
+    0 0 0 1px rgba(240,202,121,.55)!important;
+}
+#game #color button:not(.on){
+  border-color:rgba(201,169,111,.4)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 5px 12px rgba(0,0,0,.18)!important;
+}
+@media(max-width:480px){
+  #game #aiOpts{padding:19px 13px 16px!important;border-radius:22px!important}
+  #game #aiOpts .seg{gap:9px!important}
+  #game #aiOpts .seg button{min-height:58px!important;border-radius:16px!important}
+  #game #color button{min-height:62px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #game #aiOpts .seg button{transition:none!important}
+}
+</style>
