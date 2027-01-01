@@ -340,6 +340,135 @@ input::placeholder{color:rgba(255,240,214,.55)}input:focus{border-color:#f2c14e}
 @media(max-width:380px){#menu .big .mode-art{width:34px!important;height:34px!important}}
 </style>
 
+
+<style id="hwylah-emerald-arena-atmosphere-v1">
+/* Deep emerald ambient arena: visual-only refinement of the match screen. */
+body:has(#game:not([hidden])){
+  isolation:isolate!important;
+  color:#f8f0dc!important;
+  background-color:#021a16!important;
+  background-image:
+    radial-gradient(ellipse 95% 48% at 50% 0%,rgba(15,111,81,.34),transparent 72%),
+    radial-gradient(ellipse 70% 48% at 50% 58%,rgba(0,116,83,.13),transparent 72%),
+    radial-gradient(ellipse 110% 70% at 50% 100%,rgba(0,0,0,.62),transparent 68%),
+    linear-gradient(145deg,#031d18 0%,#05271f 42%,#021711 100%)!important;
+  background-attachment:fixed!important;
+}
+body:has(#game:not([hidden])):before{
+  content:""!important;
+  position:fixed!important;
+  inset:0!important;
+  z-index:0!important;
+  pointer-events:none!important;
+  opacity:.62!important;
+  background:
+    radial-gradient(ellipse at 14% 18%,rgba(54,205,151,.12),transparent 28%),
+    radial-gradient(ellipse at 88% 38%,rgba(36,151,119,.10),transparent 30%),
+    repeating-linear-gradient(118deg,transparent 0 62px,rgba(124,220,178,.018) 63px,transparent 65px 126px),
+    linear-gradient(90deg,transparent 0%,rgba(255,221,154,.025) 49.8%,rgba(255,221,154,.04) 50%,transparent 50.3%);
+  animation:hwylahAmbientDrift 18s ease-in-out infinite alternate!important;
+}
+@keyframes hwylahAmbientDrift{
+  from{opacity:.42;filter:brightness(.9)}
+  to{opacity:.78;filter:brightness(1.12)}
+}
+body:has(#game:not([hidden])) .wrap{
+  position:relative!important;
+  z-index:1!important;
+}
+body:has(#game:not([hidden])) #game{
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(12,103,77,.18),transparent 48%),
+    linear-gradient(160deg,rgba(3,35,28,.18),rgba(1,23,19,.12))!important;
+  border:1px solid rgba(225,185,105,.34)!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,238,192,.09),
+    inset 0 0 44px rgba(0,0,0,.12),
+    0 24px 60px rgba(0,0,0,.24)!important;
+}
+#game .card{
+  border:1.5px solid rgba(224,187,112,.68)!important;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(62,174,126,.18),transparent 68%),
+    linear-gradient(150deg,rgba(5,65,49,.98),rgba(2,37,29,.99) 58%,rgba(2,27,23,.99))!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,240,196,.2),
+    inset 0 -8px 16px rgba(0,0,0,.18),
+    0 0 0 1px rgba(244,208,135,.12),
+    0 10px 24px rgba(0,0,0,.28)!important;
+}
+#game .card.turn{
+  border-color:#e9c875!important;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(48,218,155,.25),transparent 65%),
+    linear-gradient(150deg,#07543e,#033b2e 64%,#02281f)!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,245,207,.28),
+    0 0 0 1px rgba(244,211,137,.5),
+    0 0 17px rgba(40,214,151,.22),
+    0 10px 25px rgba(0,0,0,.3)!important;
+}
+#game .card:before{
+  height:2px!important;
+  background:linear-gradient(90deg,transparent,#ffe3a1 28%,#fff1c8 50%,#e4b85f 72%,transparent)!important;
+  opacity:.9!important;
+}
+#game .card .sc{color:#f6d58d!important;text-shadow:0 0 12px rgba(255,210,122,.18)}
+#game .board{
+  border-radius:32px!important;
+  box-shadow:
+    inset 0 2px 0 rgba(255,250,226,.92),
+    inset 0 0 0 2px rgba(255,221,157,.54),
+    inset 0 -12px 20px rgba(69,35,8,.38),
+    0 0 0 1px rgba(255,221,151,.58),
+    0 0 22px rgba(241,184,91,.13),
+    0 22px 42px rgba(0,0,0,.48)!important;
+}
+#game .board:before{
+  border-color:rgba(255,231,177,.88)!important;
+  box-shadow:
+    inset 0 0 0 3px rgba(83,46,17,.48),
+    inset 0 2px 0 rgba(255,255,255,.68),
+    0 0 9px rgba(255,221,157,.18)!important;
+}
+#game .board:after{
+  background:
+    repeating-linear-gradient(2deg,rgba(105,58,18,.075) 0 1px,transparent 1px 5px),
+    repeating-linear-gradient(91deg,rgba(255,239,190,.11) 0 2px,transparent 2px 19px),
+    radial-gradient(ellipse at 28% 18%,rgba(255,244,205,.52),transparent 48%),
+    linear-gradient(115deg,#f0c879 0%,#c8873c 25%,#edb967 52%,#b87330 78%,#e8b562 100%)!important;
+}
+#game .controls button{
+  border:1.5px solid rgba(235,199,123,.88)!important;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(69,205,151,.2),transparent 68%),
+    linear-gradient(155deg,#07513c,#03382c 60%,#02271f)!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,242,201,.32),
+    inset 0 -5px 10px rgba(0,0,0,.2),
+    0 0 0 1px rgba(255,222,157,.14),
+    0 8px 18px rgba(0,0,0,.3)!important;
+}
+#game .controls #again{
+  border-color:#f0cf82!important;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(125,255,204,.22),transparent 65%),
+    linear-gradient(155deg,#087c5b,#045039 58%,#023326)!important;
+  box-shadow:0 0 0 1px rgba(255,225,157,.28),0 0 17px rgba(26,207,144,.22),0 8px 18px rgba(0,0,0,.3)!important;
+}
+#game #aiOpts{
+  border-color:rgba(226,187,108,.92)!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,239,190,.32),
+    inset 0 0 0 3px rgba(220,174,91,.1),
+    inset 0 -18px 34px rgba(0,0,0,.24),
+    0 16px 34px rgba(0,0,0,.34)!important;
+}
+@media(prefers-reduced-motion:reduce){
+  body:has(#game:not([hidden])):before{animation:none!important}
+}
+</style>
+
 </head><body><main class="wrap">
 <section id="menu"><h1>حويلة</h1>
 <input id="name" maxlength="20" placeholder="لاعب" autocomplete="name" aria-label="اسمك">
