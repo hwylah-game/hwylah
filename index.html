@@ -86,6 +86,42 @@ input::placeholder{color:rgba(255,240,214,.55)}input:focus{border-color:#f2c14e}
 @media(max-width:480px){#game{padding:14px 8px 16px;border-radius:23px}#game .score{gap:7px}#game .card{min-height:54px;padding:7px 7px;gap:5px}#game .card .nm{font-size:.78rem}#game .card .sc{font-size:1.25rem}#game .board{width:min(88vw,440px);border-width:7px;border-radius:23px}#game .controls button{flex:1 1 calc(50% - 8px);padding:9px 7px;font-size:.82rem}}
 @media(prefers-reduced-motion:reduce){#game *{transition:none!important;animation:none!important}}
 </style>
+
+<style id="hwylah-menu-compact">
+/* Compact three-choice home menu */
+#menu{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ column-gap:10px;
+ row-gap:12px;
+ align-items:stretch;
+}
+#menu h1,#menu #name,#menu .rules,#menu .panel,#menu .smallrow,#menu .credit{
+ grid-column:1 / -1;
+}
+#menu .big{
+ width:100%;
+ min-width:0;
+ min-height:94px;
+ margin:0;
+ padding:12px 6px;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ gap:9px;
+ border-radius:17px;
+ text-align:center;
+ font-size:clamp(.82rem,3.5vw,1.05rem);
+ line-height:1.35;
+}
+#menu .big .dots{justify-content:center}
+#menu .big .dot{width:24px;height:24px}
+@media(max-width:360px){
+ #menu{column-gap:7px}
+ #menu .big{min-height:88px;padding:10px 4px;font-size:.8rem}
+}
+</style>
+
 </head><body><main class="wrap">
 <section id="menu"><h1>حويلة</h1>
 <input id="name" maxlength="20" placeholder="لاعب" autocomplete="name" aria-label="اسمك">
