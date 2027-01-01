@@ -297,6 +297,49 @@ input::placeholder{color:rgba(255,240,214,.55)}input:focus{border-color:#f2c14e}
 @media(prefers-reduced-motion:reduce){#menu .big:after{animation:none;display:none}}
 </style>
 
+
+<style id="hwylah-mode-icons-polish-v2">
+/* Keep the three existing mode symbols; unify their metallic glow and button finish. */
+#menu .big{
+  border:2px solid rgba(255,218,132,.98)!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.48),
+    inset 0 0 0 2px rgba(255,238,190,.16),
+    0 0 0 1px rgba(94,57,14,.82),
+    0 0 10px rgba(255,205,105,.55),
+    0 0 23px rgba(255,190,72,.22),
+    0 8px 18px rgba(0,0,0,.4)!important;
+  transition:filter .2s ease,box-shadow .2s ease,transform .2s ease;
+}
+#menu .big .mode-art{
+  width:39px!important;height:39px!important;
+  display:grid;place-items:center;
+  filter:
+    drop-shadow(0 1px 0 rgba(255,255,255,.55))
+    drop-shadow(0 0 4px rgba(255,235,180,.72))
+    drop-shadow(0 0 9px rgba(255,203,103,.48))!important;
+}
+#menu .big .mode-art svg{
+  width:100%;height:100%;
+  stroke:#fffdf5!important;stroke-width:3.1!important;
+  stroke-linecap:round;stroke-linejoin:round;
+}
+#menu #mAI .mode-art{filter:drop-shadow(0 0 5px rgba(225,170,255,.85)) drop-shadow(0 0 10px rgba(255,205,111,.5))!important}
+#menu #mRandom .mode-art{filter:drop-shadow(0 0 5px rgba(145,255,199,.8)) drop-shadow(0 0 10px rgba(255,205,111,.5))!important}
+#menu #mLocal .mode-art{filter:drop-shadow(0 0 5px rgba(155,220,255,.85)) drop-shadow(0 0 10px rgba(255,205,111,.5))!important}
+#menu .big:focus-visible,#menu .big:active{
+  outline:2px solid #fff0bd;outline-offset:2px;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.6),
+    inset 0 0 0 2px rgba(255,239,192,.25),
+    0 0 0 2px #f7d47f,
+    0 0 16px rgba(255,207,107,.78),
+    0 0 30px rgba(255,191,72,.42),
+    0 8px 18px rgba(0,0,0,.4)!important;
+}
+@media(max-width:380px){#menu .big .mode-art{width:34px!important;height:34px!important}}
+</style>
+
 </head><body><main class="wrap">
 <section id="menu"><h1>حويلة</h1>
 <input id="name" maxlength="20" placeholder="لاعب" autocomplete="name" aria-label="اسمك">
