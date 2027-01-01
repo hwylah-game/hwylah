@@ -650,6 +650,29 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 }
 </style>
 
+
+<style id="hwylah-win-stone-glow-v1">
+/* Winning row: glow the three stones themselves, never draw a line across the board. */
+#winSvg{display:none!important}
+#game .hole.win{box-shadow:none!important}
+#game .hole.win .pit{box-shadow:none!important}
+#game .hole.win .stone{
+  position:relative;
+  outline:2px solid rgba(255,222,139,.92);
+  box-shadow:
+    0 0 0 4px rgba(255,197,75,.58),
+    0 0 18px 7px rgba(255,190,55,.72),
+    0 10px 16px rgba(35,20,4,.48),
+    inset -7px -9px 13px rgba(0,0,0,.25),
+    inset 6px 7px 11px rgba(255,255,255,.5);
+  animation:hwylahWinnerStoneGlow 1.35s ease-in-out infinite;
+}
+@keyframes hwylahWinnerStoneGlow{
+  0%,100%{filter:brightness(1);outline-color:rgba(255,222,139,.78);box-shadow:0 0 0 3px rgba(255,197,75,.46),0 0 14px 5px rgba(255,190,55,.58),0 10px 16px rgba(35,20,4,.48),inset -7px -9px 13px rgba(0,0,0,.25),inset 6px 7px 11px rgba(255,255,255,.5)}
+  50%{filter:brightness(1.16);outline-color:#fff0bd;box-shadow:0 0 0 5px rgba(255,214,116,.82),0 0 28px 11px rgba(255,190,55,.9),0 10px 16px rgba(35,20,4,.48),inset -7px -9px 13px rgba(0,0,0,.25),inset 6px 7px 11px rgba(255,255,255,.5)}
+}
+@media(prefers-reduced-motion:reduce){#game .hole.win .stone{animation:none;filter:brightness(1.12)}}
+</style>
 </body>
 
 
