@@ -469,6 +469,161 @@ body:has(#game:not([hidden])) #game{
 }
 </style>
 
+
+<style id="hwylah-emerald-gold-finish-v3">
+/* Cohesive premium finish: deep emerald atmosphere, warm timber and layered gold. */
+:root{
+ --lux-gold:#e9c477;
+ --lux-gold-hi:#fff0bd;
+ --lux-emerald:#063c30;
+}
+html,body{min-height:100%;background:#032b23!important}
+body{
+ color:#fff7e5!important;
+ background:
+  radial-gradient(ellipse 78% 42% at 50% -8%,rgba(48,174,126,.34),transparent 72%),
+  radial-gradient(ellipse 55% 38% at 50% 52%,rgba(7,92,66,.22),transparent 78%),
+  radial-gradient(ellipse 90% 48% at 50% 110%,rgba(0,12,10,.58),transparent 75%),
+  repeating-linear-gradient(118deg,rgba(160,220,180,.025) 0 1px,transparent 1px 7px),
+  linear-gradient(155deg,#064333 0%,#032e25 48%,#021e19 100%)!important;
+ background-attachment:fixed!important;
+}
+.wrap{max-width:680px!important}
+#menu h1{
+ color:#f7dda0!important;
+ background:linear-gradient(180deg,#fff9df 0%,#f6d88d 52%,#bd873d 100%)!important;
+ -webkit-background-clip:text!important;background-clip:text!important;
+ filter:drop-shadow(0 3px 5px rgba(0,0,0,.45)) drop-shadow(0 0 15px rgba(235,190,105,.18))!important;
+}
+#menu #name,.panel,.opts,.rules,#game{
+ background:
+  radial-gradient(ellipse at 50% 0%,rgba(43,139,99,.2),transparent 62%),
+  linear-gradient(150deg,rgba(7,62,47,.97),rgba(3,39,31,.985) 58%,rgba(2,30,25,.99))!important;
+ border:1px solid rgba(225,190,119,.48)!important;
+ box-shadow:
+  inset 0 1px 0 rgba(255,245,210,.12),
+  inset 0 0 0 3px rgba(220,181,105,.055),
+  0 16px 36px rgba(0,0,0,.3)!important;
+}
+#menu #name{color:#fff4d8!important}
+#menu .rules,#menu .panel{border-radius:22px!important}
+#menu .panel h2,#menu .rules-btn,#net{color:#f2d99e!important}
+#menu input,.join input{
+ color:#fff8e9!important;
+ background:linear-gradient(145deg,rgba(1,28,22,.92),rgba(5,48,36,.92))!important;
+ border:1px solid rgba(223,188,115,.48)!important;
+ box-shadow:inset 0 2px 7px rgba(0,0,0,.34),0 5px 13px rgba(0,0,0,.16)!important;
+}
+#menu .smallrow button{
+ background:linear-gradient(150deg,#0c5943,#06382c)!important;
+ border:1px solid rgba(226,190,117,.48)!important;
+ color:#fff2d2!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 7px 16px rgba(0,0,0,.22)!important;
+}
+#game{
+ border:1.5px solid rgba(233,196,119,.64)!important;
+ box-shadow:
+  inset 0 1px 0 rgba(255,246,214,.16),
+  inset 0 0 0 4px rgba(226,183,101,.055),
+  0 22px 50px rgba(0,0,0,.42),
+  0 0 24px rgba(10,116,79,.12)!important;
+}
+#game .card{
+ background:linear-gradient(150deg,#125440 0%,#073a2e 58%,#052b23 100%)!important;
+ border:1px solid rgba(231,196,128,.55)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.13),inset 0 -8px 15px rgba(0,0,0,.16),0 9px 20px rgba(0,0,0,.28)!important;
+}
+#game .card.turn{
+ border-color:#e9c477!important;
+ box-shadow:0 0 0 1px rgba(233,196,119,.5),0 0 16px rgba(42,211,150,.2),0 9px 20px rgba(0,0,0,.28)!important;
+}
+#game .board{
+ border:11px solid transparent!important;
+ border-radius:30px!important;
+ background:
+  linear-gradient(145deg,#f8dfaa 0%,#a9682d 13%,#f0c777 27%,#8c511f 54%,#e9b963 78%,#75421d 100%) padding-box,
+  linear-gradient(145deg,#fff0c5 0%,#a76527 22%,#f5d58f 46%,#754018 74%,#f0c77b 100%) border-box!important;
+ box-shadow:
+  inset 0 2px 0 rgba(255,255,255,.86),
+  inset 0 -12px 22px rgba(61,31,7,.34),
+  0 0 0 2px rgba(255,224,163,.5),
+  0 20px 42px rgba(0,0,0,.48),
+  0 0 22px rgba(235,190,111,.12)!important;
+}
+#game .board:before{
+ inset:4px!important;border:2px solid rgba(255,237,194,.78)!important;
+ border-radius:20px!important;
+ box-shadow:inset 0 0 0 2px rgba(103,60,24,.42),inset 0 1px 3px rgba(255,255,255,.52)!important;
+}
+#game .board:after{
+ inset:8.5%!important;border:1px solid rgba(111,66,27,.55)!important;
+ border-radius:9px!important;
+ background:
+  repeating-linear-gradient(3deg,rgba(103,57,17,.075) 0 1px,transparent 1px 6px),
+  repeating-linear-gradient(92deg,rgba(255,241,198,.08) 0 1px,transparent 1px 24px),
+  radial-gradient(ellipse at 32% 22%,rgba(255,242,202,.3),transparent 55%),
+  linear-gradient(145deg,#e9bd72 0%,#c58a45 36%,#e4b66b 68%,#b87937 100%)!important;
+ box-shadow:inset 0 5px 13px rgba(255,247,218,.3),inset 0 -9px 17px rgba(78,42,12,.22)!important;
+}
+#game .board svg{inset:9%!important;width:82%!important;height:82%!important;z-index:2!important}
+#game .board line{
+ stroke:rgba(91,53,22,.9)!important;stroke-width:2.5!important;
+ filter:drop-shadow(0 1px 0 rgba(255,239,199,.65))!important;
+}
+#game .grid{inset:8.5%!important;z-index:3!important}
+#game .pit{
+ border:3px solid #81582d!important;
+ background:
+  radial-gradient(circle at 50% 36%,#031c17 0 43%,#06402f 67%,#0a6245 82%,#03251c 100%)!important;
+ box-shadow:
+  0 2px 0 rgba(255,237,190,.58),
+  0 5px 9px rgba(66,37,10,.42),
+  inset 0 7px 14px rgba(0,0,0,.82),
+  inset 0 -2px 5px rgba(255,224,166,.24)!important;
+}
+#game .hole.sel .stone{
+ box-shadow:
+  0 0 0 4px rgba(255,211,112,.9),
+  0 0 18px 7px rgba(255,193,75,.88),
+  0 0 31px 12px rgba(255,174,48,.42),
+  0 11px 17px rgba(35,20,4,.5),
+  inset 6px 7px 12px rgba(255,255,255,.58)!important;
+}
+#game .hole.dest .pit{
+ border-color:#38dba7!important;
+ box-shadow:0 0 0 2px rgba(76,234,183,.78),0 0 16px rgba(46,220,163,.58),inset 0 7px 14px rgba(0,0,0,.82)!important;
+}
+#game .hole.win .stone{
+ box-shadow:0 0 0 4px rgba(255,211,112,.9),0 0 24px 9px rgba(255,190,58,.9),0 11px 17px rgba(35,20,4,.5),inset 6px 7px 12px rgba(255,255,255,.58)!important;
+}
+#game .controls button,#game #aiOpts .seg button{
+ border-color:rgba(229,194,126,.55)!important;
+}
+#game .controls button{
+ background:linear-gradient(155deg,#10543f,#052f25)!important;
+ color:#fff3d9!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 7px 16px rgba(0,0,0,.24)!important;
+}
+#game .controls #again{
+ background:linear-gradient(150deg,#f8dda0,#d6a34d)!important;
+ color:#38240a!important;border:1px solid #fff0bd!important;
+}
+#game #aiOpts{
+ background:radial-gradient(ellipse at 50% 0%,rgba(32,140,96,.22),transparent 65%),linear-gradient(155deg,#064331,#02291f)!important;
+ border-color:rgba(231,194,119,.6)!important;
+}
+#menu .big,#menu .big:before{border-color:#f2d28a!important}
+@media(max-width:480px){
+ body{padding-left:10px!important;padding-right:10px!important}
+ #game{padding-left:7px!important;padding-right:7px!important}
+ #game .board{border-width:8px!important;border-radius:24px!important}
+ #game .pit{border-width:2px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ body{background-attachment:scroll!important}
+}
+</style>
+
 </head><body><main class="wrap">
 <section id="menu"><h1>حويلة</h1>
 <input id="name" maxlength="20" placeholder="لاعب" autocomplete="name" aria-label="اسمك">
