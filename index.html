@@ -624,6 +624,38 @@ body{
 }
 </style>
 
+
+<style id="hwylah-compact-ai-settings-v1">
+/* Reduce the settings card height and visual footprint without changing its controls. */
+#game #aiOpts{
+  margin:10px auto 0!important;
+  padding:11px 12px 12px!important;
+  border-radius:19px!important;
+}
+#game #aiOpts:before{inset:4px!important;border-radius:14px!important}
+#game #aiOpts .lbl{
+  margin:1px 2px 7px!important;
+  font-size:.96rem!important;
+  line-height:1.25!important;
+}
+#game #aiOpts .lbl[style]{
+  margin-top:8px!important;
+}
+#game #aiOpts .seg{gap:8px!important}
+#game #aiOpts .seg button{
+  min-height:44px!important;
+  padding:7px 5px!important;
+  border-radius:13px!important;
+  font-size:clamp(.86rem,3.5vw,1rem)!important;
+}
+#game #color button{min-height:44px!important;border-radius:13px!important}
+@media(max-width:480px){
+  #game #aiOpts{padding:10px 10px 11px!important;border-radius:17px!important}
+  #game #aiOpts .seg{gap:7px!important}
+  #game #aiOpts .seg button,#game #color button{min-height:42px!important;padding:6px 4px!important}
+}
+</style>
+
 </head><body><main class="wrap">
 <section id="menu"><h1>حويلة</h1>
 <input id="name" maxlength="20" placeholder="لاعب" autocomplete="name" aria-label="اسمك">
